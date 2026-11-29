@@ -414,6 +414,88 @@ nav#menu a{gap:12px;padding:9px 12px}nav#menu a b{font-size:14.5px}nav#menu a sm
 .tleg .e{color:#c8b38a;font-weight:700}.dv tr.est td:first-child{color:#c8b38a;font-style:italic}
 .tleg .g{display:inline-block;width:46px;height:8px;border-radius:99px;vertical-align:middle;margin-right:6px;background:linear-gradient(90deg,rgba(255,154,74,.08),rgba(255,154,74,.4))}
 @media(max-width:820px){.dv .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dv .stats span{padding:10px 12px;font-size:9.5px;letter-spacing:.1em}.dv .stats b{font-size:18px}.dv .tools{grid-template-columns:1fr}.ctab span{display:none}.ctab.on span{display:inline}}
+
+/* ===== galería: texto más legible sobre cualquier foto ===== */
+.mg canvas{filter:brightness(.78) saturate(1.05) contrast(1.05)}
+.mg-shade{background:
+ linear-gradient(90deg,rgba(4,10,7,.92) 0%,rgba(4,10,7,.8) 30%,rgba(4,10,7,.45) 55%,rgba(4,10,7,.3) 100%),
+ linear-gradient(180deg,rgba(4,10,7,.35) 0%,transparent 25%,transparent 70%,rgba(4,10,7,.6) 100%);box-shadow:inset 0 0 180px rgba(0,0,0,.55)}
+.mg-k{background:rgba(8,18,13,.6);border-color:rgba(255,255,255,.25)}
+.mg-v{text-shadow:0 2px 6px rgba(0,0,0,.5),0 10px 40px rgba(0,0,0,.6)}
+.mg-c{font-weight:500;color:#f3f6f4;text-shadow:0 1px 3px rgba(0,0,0,.8),0 2px 16px rgba(0,0,0,.7)}
+.mg-p{background:linear-gradient(150deg,rgba(16,30,23,.86),rgba(8,18,13,.9));border-color:rgba(255,255,255,.16);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2)}
+.mg-r span{color:#dfe7e2}.mg-p .spk-t{color:#dfe7e2}.mg-p .spk-x{color:#b9c6be}
+.mg-n{padding:6px 12px;border-radius:99px;background:rgba(8,18,13,.6);border:1px solid rgba(255,255,255,.18)}
+.mg-ar{background:rgba(8,18,13,.55)}
+@media(max-width:760px){.mg-shade{background:linear-gradient(180deg,rgba(4,10,7,.55) 0%,rgba(4,10,7,.35) 20%,rgba(4,10,7,.75) 45%,rgba(4,10,7,.95) 100%)}}
+
+/* ===== portada: rayos de sol, sol bajo al amanecer/atardecer y primeras estrellas ===== */
+.sx-rays{position:absolute;z-index:-4;left:var(--x,80%);top:var(--y,30%);width:1500px;height:1500px;margin:-750px 0 0 -750px;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity 1.4s,left 1.2s,top 1.2s;
+ background:repeating-conic-gradient(from 0deg,rgba(255,236,200,.16) 0deg 3deg,transparent 3deg 11deg,rgba(255,236,200,.09) 11deg 13deg,transparent 13deg 21deg);
+ -webkit-mask-image:radial-gradient(circle,#000 4%,rgba(0,0,0,.5) 22%,transparent 50%);mask-image:radial-gradient(circle,#000 4%,rgba(0,0,0,.5) 22%,transparent 50%);animation:raysRot 90s linear infinite}
+@keyframes raysRot{to{transform:rotate(360deg)}}
+.sx.dia .sx-rays{opacity:.45}.sx.dia.gris .sx-rays,.sx.llueve .sx-rays,.sx.noche .sx-rays{opacity:0}
+.sx.alba .sx-rays,.sx.tarde .sx-rays{opacity:.9;background:repeating-conic-gradient(from 0deg,rgba(255,170,100,.2) 0deg 3deg,transparent 3deg 11deg,rgba(255,200,140,.11) 11deg 13deg,transparent 13deg 21deg)}
+.sx.alba .sx-orb,.sx.tarde .sx-orb{width:620px;height:620px;margin:-310px 0 0 -310px;
+ background:radial-gradient(circle,rgba(255,246,220,1) 0 3.2%,rgba(255,196,120,.85) 5.5%,rgba(255,140,70,.42) 14%,rgba(240,90,60,.16) 30%,transparent 60%)}
+/* franja de luz cálida sobre el horizonte */
+.sx.alba .sx-grade::after,.sx.tarde .sx-grade::after{content:"";position:absolute;left:0;right:0;top:38%;height:30%;background:radial-gradient(60% 100% at var(--hx,62%) 60%,rgba(255,170,90,.55),transparent 70%);mix-blend-mode:screen}
+/* las primeras estrellas al caer la tarde */
+.sx.ocaso .sx-stars{opacity:.45}
+.sx.tenue .sx-rays{opacity:.22}.sx.tenue .sx-orb{opacity:.5}
+@media(prefers-reduced-motion:reduce){.sx-rays{animation:none}}
+
+/* ===== menús: cambio de letras en orden aleatorio al pasar el cursor (adaptado de Random Letter Swap) ===== */
+.ls-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ls{display:inline-flex;overflow:hidden;vertical-align:top;line-height:1.25;height:1.25em}
+.ls-c{display:inline-flex;flex-direction:column}
+.ls-c>span{display:block;height:1.25em;white-space:pre;transition:transform .6s cubic-bezier(.34,1.56,.64,1);transition-delay:var(--d,0s)}
+.ls-on .ls-c>span{transform:translateY(-100%)}
+@media(prefers-reduced-motion:reduce){.ls-c>span{transition:none}}
+
+/* ===== menú: panel lateral profesional ===== */
+.mn-ov{position:fixed;inset:0;z-index:60;background:rgba(4,10,7,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.mn-ov.on{opacity:1;visibility:visible;transition:opacity .4s}
+nav#menu.drawer{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;left:auto;z-index:61;width:min(420px,100vw);padding:0;gap:0;border:0;border-left:1px solid rgba(255,255,255,.1);border-radius:0;overflow-y:auto;
+ background:radial-gradient(500px 300px at 100% 0%,rgba(47,115,80,.3),transparent 70%),linear-gradient(180deg,#0f1d16,#0a140f);box-shadow:-30px 0 80px rgba(0,0,0,.55);
+ transform:translateX(100%);visibility:hidden;animation:none;transition:transform .5s cubic-bezier(.22,1,.36,1),visibility 0s .5s}
+nav#menu.drawer.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.mn-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+nav#menu .mn-brand{display:flex;align-items:center;gap:12px;padding:0;background:none;box-shadow:none;text-decoration:none}
+.mn-brand img{height:40px;border-radius:8px;background:#fff;padding:3px 5px}.mn-brand b{display:block;font:600 15px/1 Jost,sans-serif;letter-spacing:.32em;color:#c8b38a}.mn-brand small{display:block;margin-top:4px;font:400 12px Inter,sans-serif;color:#8a9a90}
+.mn-x{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;cursor:pointer;transition:background .2s,border-color .2s,transform .3s}
+.mn-x:hover{background:rgba(255,255,255,.1);border-color:#ffd447;transform:rotate(90deg)}.mn-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.mn-now{display:flex;align-items:center;gap:14px;margin:18px 20px 6px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(255,212,71,.1),rgba(255,255,255,.03));border:1px solid rgba(255,212,71,.22)}
+.mn-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#4cd37e;animation:pl 1.6s infinite}.mn-now.late .mn-dot{background:#ffd447;animation:none}
+.mn-now small{display:block;font:600 10px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a9b8ae}.mn-now b{display:block;margin-top:2px;font:700 26px/1.1 Jost,sans-serif;color:#fff}
+.mn-now em{margin-left:auto;font:600 13px Inter,sans-serif;font-style:normal;color:#ffd447;text-align:right}
+.mn-lab{margin:20px 24px 8px;font:600 10.5px Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#7f8f85}
+.mn-items{display:flex;flex-direction:column;gap:4px;padding:0 12px}
+nav#menu .mn-items a{position:relative;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:none;box-shadow:none;color:#dfe7e2;text-decoration:none;transition:background .25s;
+ opacity:0;transform:translateX(24px)}
+nav#menu.open .mn-items a{opacity:1;transform:none;transition:background .25s,opacity .5s cubic-bezier(.22,1,.36,1) calc(.12s + var(--i)*.06s),transform .5s cubic-bezier(.22,1,.36,1) calc(.12s + var(--i)*.06s)}
+.mn-items a>i{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#c8d3cc;transition:all .25s}
+.mn-items a>i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav#menu .mn-items a b{display:block;font:600 16px Inter,sans-serif;color:#fff}nav#menu .mn-items a small{display:block;margin-top:3px;font:400 12.5px Inter,sans-serif;color:#8a9a90}
+.mn-items a>em{margin-left:auto;font:600 11px Inter,sans-serif;font-style:normal;letter-spacing:.14em;color:#5f6f66;transition:opacity .2s}
+.mn-ar{position:absolute;right:16px;width:18px;height:18px;fill:none;stroke:#ffd447;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(-8px);transition:all .25s}
+nav#menu .mn-items a:hover{background:rgba(255,255,255,.05)}.mn-items a:hover>em{opacity:0}.mn-items a:hover .mn-ar{opacity:1;transform:none}
+.mn-items a:hover>i{border-color:rgba(255,212,71,.5);color:#ffd447}
+nav#menu .mn-items a.on{background:linear-gradient(90deg,rgba(255,212,71,.12),rgba(255,212,71,.02));box-shadow:inset 3px 0 #ffd447}
+.mn-items a.on>i{background:#ffd447;border-color:#ffd447;color:#0b1611}.mn-items a.on>em{color:#ffd447}
+.mn-foot{margin-top:auto;padding:22px 24px 24px;border-top:1px solid rgba(255,255,255,.08)}
+nav#menu .mn-home{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);box-shadow:none;color:#fff;font:600 14px Inter,sans-serif;text-decoration:none;transition:border-color .2s,background .2s}
+nav#menu .mn-home:hover{border-color:#c8b38a;background:rgba(200,179,138,.08)}.mn-home svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mn-soc{display:flex;justify-content:center;gap:10px;margin:18px 0 14px}
+nav#menu .mn-s{display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:11px;box-shadow:none;transition:transform .2s}
+nav#menu .mn-s:hover{transform:translateY(-3px);background-color:inherit}.mn-s svg{width:21px;height:21px}
+.mn-s.gm{background:#fff}.mn-s.fbk{background:#1877f2}.mn-s.ins{background:radial-gradient(circle at 30% 107%,#fdf497 0,#fd5949 45%,#d6249f 60%,#285aeb 90%)}.mn-s.wsp{background:#25d366}
+.mn-s.fbk svg,.mn-s.wsp svg{fill:#fff}.mn-s.ins svg{fill:none;stroke:#fff;stroke-width:2}
+nav#menu .mn-s.gm:hover{background:#fff}nav#menu .mn-s.fbk:hover{background:#1877f2}nav#menu .mn-s.wsp:hover{background:#25d366}
+.mn-foot p{margin:0;text-align:center;font-size:12px;color:#6f7f75}
+nav#menu .mn-items a>i{width:44px;font:inherit;letter-spacing:0;color:#c8d3cc}nav#menu .mn-items a:hover>i{color:#ffd447}nav#menu .mn-items a.on>i{color:#0b1611}
+@media(max-width:600px){nav#menu.drawer{width:100vw;border-left:0}}
+@media(prefers-reduced-motion:reduce){nav#menu.drawer,nav#menu .mn-items a,.mn-ov{transition:none!important}}
 </style>
 </head>
 <body>
@@ -425,17 +507,29 @@ nav#menu a{gap:12px;padding:9px 12px}nav#menu a b{font-size:14.5px}nav#menu a sm
 <header class="bar"><div class="wrap bar-in">
  <a class="brand" href="index.html#inicio" title="Ir a la página principal del CECASP"><img src="logo.png" alt="Logo del CECASP"><span><b>CECASP</b><small>Estación meteorológica · Piura, Perú</small></span></a>
  <button class="menu-btn" id="mb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><i><b></b><b></b><b></b></i><span>Menú</span></button>
- <nav id="menu" aria-label="Menú principal">
-  <a href="#inicio" data-v="inicio"><i>01</i><span><b>Inicio</b><small>Clima ahora y última lectura</small></span></a>
-  <a href="#resumen" data-v="resumen"><i>02</i><span><b>Resumen del día</b><small>Máximas, mínimas y promedios de hoy</small></span></a>
-  <a href="#parametros" data-v="parametros"><i>03</i><span><b>Parámetros y gráficas</b><small>Gráficas, registro y descargas</small></span></a>
-  <a href="#novedades" data-v="novedades"><i>04</i><span><b>Novedades</b><small>Lo último en nuestras redes</small></span></a>
+ <div class="mn-ov" id="mnov" aria-hidden="true"></div>
+ <nav id="menu" class="drawer" aria-label="Menú principal">
+  <div class="mn-top"><a class="mn-brand" href="index.html#inicio" title="Ir a la página principal"><img src="img/logo.jpg" alt=""><span><b>CECASP</b><small>Estación meteorológica</small></span></a>
+   <button class="mn-x" id="mnx" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div class="mn-now" id="mnNow"><span class="mn-dot"></span><div><small>Ahora en el campo · <span id="mnH">–</span></small><b id="mnT">–</b></div><em id="mnC"></em></div>
+  <p class="mn-lab">Navegación</p>
+  <div class="mn-items">
+   <a href="#inicio" data-v="inicio" style="--i:0"><i><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></i><span><b>Inicio</b><small>Clima ahora y última lectura</small></span><em>01</em><svg class="mn-ar" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+   <a href="#resumen" data-v="resumen" style="--i:1"><i><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></i><span><b>Resumen del día</b><small>Máximas, mínimas y promedios de hoy</small></span><em>02</em><svg class="mn-ar" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+   <a href="#parametros" data-v="parametros" style="--i:2"><i><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></i><span><b>Parámetros y gráficas</b><small>Gráficas, registro y descargas</small></span><em>03</em><svg class="mn-ar" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+   <a href="#novedades" data-v="novedades" style="--i:3"><i><svg viewBox="0 0 24 24"><path d="M4 4h13a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M8 8h7M8 12h7M8 16h4"/></svg></i><span><b>Novedades</b><small>Lo último en nuestras redes</small></span><em>04</em><svg class="mn-ar" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+  </div>
+  <div class="mn-foot">
+   <a class="mn-home" href="index.html#inicio"><svg viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Página principal del CECASP</a>
+   <div class="mn-soc"><a class="mn-s gm" href="mailto:agrososteniblepiura@gmail.com" aria-label="agrososteniblepiura@gmail.com" title="agrososteniblepiura@gmail.com"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4caf50" d="M45 16.2l-5 2.75-5 4.75V40h7c1.66 0 3-1.34 3-3V16.2z"/><path fill="#1e88e5" d="M3 16.2l3.61 1.71L13 23.7V40H6c-1.66 0-3-1.34-3-3V16.2z"/><path fill="#e53935" d="M35 11.2l-11 8.25-11-8.25-1 5.8 1 6.7 11 8.25 11-8.25 1-6.7z"/><path fill="#c62828" d="M3 12.3v3.9l10 7.5V11.2L9.88 8.86A4.24 4.24 0 0 0 3 12.24z"/><path fill="#fbc02d" d="M45 12.3v3.9l-10 7.5V11.2l3.12-2.34A4.24 4.24 0 0 1 45 12.24z"/></svg></a><a class="mn-s fbk" href="https://www.facebook.com/profile.php?id=61556795847342" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 22v-8.2h2.8l.42-3.2H14.2V8.55c0-.93.26-1.56 1.6-1.56h1.7V4.13a22.8 22.8 0 0 0-2.48-.13c-2.46 0-4.14 1.5-4.14 4.25v2.36H8.1v3.2h2.78V22z"/></svg></a><a class="mn-s ins" href="https://www.instagram.com/agrososteniblepiura/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="#fff"/></svg></a><a class="mn-s wsp" href="https://www.whatsapp.com/channel/0029VadwCGv0G0XhcVPNFn3I" target="_blank" rel="noopener" aria-label="Canal de WhatsApp" title="Canal de WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35zM12.05 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.88 9.88 0 0 1 9.88 9.89c0 5.45-4.43 9.88-9.88 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.4z"/></svg></a></div>
+   <p>Datos de la estación cada 30 minutos · Piura, Perú</p>
+  </div>
  </nav>
 </div></header>
 
 <div class="view" id="inicio"><section class="sx dia" id="sx">
  <div class="sx-photo" aria-hidden="true"></div><div class="sx-grade" aria-hidden="true"></div><div class="sx-stars" aria-hidden="true"></div>
- <div class="sx-haze" aria-hidden="true"><i></i><i></i><i></i></div><div class="sx-orb" id="orb" aria-hidden="true"><i></i><i></i></div>
+ <div class="sx-haze" aria-hidden="true"><i></i><i></i><i></i></div><div class="sx-rays" id="rays" aria-hidden="true"></div><div class="sx-orb" id="orb" aria-hidden="true"><i></i><i></i></div>
  <div class="sx-rain" id="rain" aria-hidden="true"></div><div class="sx-shade" aria-hidden="true"></div><div class="sx-fade" aria-hidden="true"></div>
  <div class="wrap sx-in">
   <div class="sx-txt"><p class="eyebrow"><i></i>Estación meteorológica · Piura, Perú</p>
@@ -453,7 +547,7 @@ nav#menu a{gap:12px;padding:9px 12px}nav#menu a b{font-size:14.5px}nav#menu a sm
 
 <section class="vx" id="lect"><div class="wrap">
  <div class="vx-head"><div><span class="tag2"><em></em>Datos en vivo</span><h2>Última lectura</h2><p class="sub" id="lr"></p></div>
- <p class="vx-note">Recorre los seis grupos de mediciones con las flechas, deslizando o con las pestañas de abajo. Fotos: Unsplash.</p></div>
+ <p class="vx-note">Recorre los seis grupos de mediciones con las flechas, deslizando o con las pestañas de abajo.</p></div>
  <div class="mg" id="mg" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Última lectura por grupo de mediciones">
   <canvas aria-hidden="true"></canvas><div class="mg-fb" aria-hidden="true"></div><div class="mg-shade" aria-hidden="true"></div>
   <div id="mgSlides"></div>
@@ -512,7 +606,7 @@ nav#menu a{gap:12px;padding:9px 12px}nav#menu a b{font-size:14.5px}nav#menu a sm
 <a class="ctl" href="https://www.instagram.com/agrososteniblepiura/" target="_blank" rel="noopener noreferrer"><i class="ins"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="#fff"/></svg></i>Instagram</a>
 <a class="ctl" href="https://www.whatsapp.com/channel/0029VadwCGv0G0XhcVPNFn3I" target="_blank" rel="noopener noreferrer"><i class="wsp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35zM12.05 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.88 9.88 0 0 1 9.88 9.89c0 5.45-4.43 9.88-9.88 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.4z"/></svg></i>Canal de WhatsApp</a></div>
 </div>
-<div class="copy"><span>© 2026 CECASP Piura · Agricultura sostenible y resiliente al cambio climático</span><span>Datos de la estación vía DPS-Promatic · Fotos de la galería: Unsplash</span></div>
+<div class="copy"><span>© 2026 CECASP Piura · Agricultura sostenible y resiliente al cambio climático</span><span>Datos de la estación vía DPS-Promatic</span></div>
 </div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
@@ -585,7 +679,10 @@ function lluvia(si){var r=$("rain");if(!si){r.innerHTML="";return}if(r.childElem
 function portada(L){var c=cielo(L),sx=$("sx"),o=$("orb"),p;
  sx.className="sx "+c.f+(c.gris?" gris":"")+(c.llueve?" llueve":"");sx.style.setProperty("--haze",c.llueve?.75:c.gris?.6:c.f=="noche"?.3:c.f=="dia"?Math.max(.08,c.nub*.6):.35);lluvia(c.llueve);
  if(c.f=="noche"){var hh=c.h<12?c.h+24:c.h;p=cl((hh-19)/10.5)}else p=cl((c.h-5.5)/13.5);
- o.style.setProperty("--x",(c.f=="noche"?30+p*26:50+p*42).toFixed(1)+"%");o.style.setProperty("--y",(c.f=="noche"?24-Math.sin(Math.PI*p)*9:50-Math.sin(Math.PI*p)*36).toFixed(1)+"%");
+ var X=c.f=="noche"?30+p*26:50+p*42,Y=c.f=="noche"?24-Math.sin(Math.PI*p)*9:50-Math.sin(Math.PI*p)*36;
+ if(c.f=="tarde"){var q=cl((c.h-17)/2);X=60+q*4;Y=44+q*13}else if(c.f=="alba"){var q=cl((c.h-5.5)/2);X=58+q*4;Y=57-q*13}
+ [o,$("rays")].forEach(function(e){e.style.setProperty("--x",X.toFixed(1)+"%");e.style.setProperty("--y",Y.toFixed(1)+"%")});
+ sx.classList.toggle("ocaso",c.f=="tarde"&&c.h>=18);sx.classList.toggle("tenue",c.f!="noche"&&!c.llueve&&c.icon=="nube");
  var t=n(L.temp),tt=t==null?["–",""]:t.toFixed(1).split(".");
  $("bigT").innerHTML=tt[0]+(tt[1]?"<small>."+tt[1]+"</small>":"")+"<sup>°C</sup>";
  $("hAhora").textContent=dm(L.ts);
@@ -596,8 +693,8 @@ function portada(L){var c=cielo(L),sx=$("sx"),o=$("orb"),p;
 // Adaptación sin React de morph-gallery.tsx: un solo pase de shader WebGL mezcla dos fotos
 // con un campo de ruido fbm, así la foto anterior se deshace en jirones en vez de fundirse.
 // Si el navegador no tiene WebGL, se usa un fundido normal entre fotos.
-// fotos libres de Unsplash (licencia Unsplash): termómetro, rocío, manga de viento, arcoíris sobre el campo, plántulas, paneles solares
-var MG_IMG=["https://images.unsplash.com/photo-1740560516658-5a94b0b715ed?w=1600&q=75&auto=format&fit=crop","https://images.unsplash.com/photo-1508256638959-56984bf03826?w=1600&q=75&auto=format&fit=crop","https://images.unsplash.com/photo-1590055531615-f16d36ffe8ec?w=1600&q=75&auto=format&fit=crop","https://images.unsplash.com/photo-1677552883603-0b29d6810db5?w=1600&q=75&auto=format&fit=crop","https://images.unsplash.com/photo-1457530378978-8bac673b8062?w=1600&q=75&auto=format&fit=crop","https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1600&q=75&auto=format&fit=crop"];
+// fotos libres de Unsplash (licencia Unsplash): atardecer cálido en el campo, rocío, manga de viento, arcoíris sobre el campo, plántulas, paneles solares
+var MG_IMG=["https://images.unsplash.com/photo-1623772257527-5d680b9d60a3?w=1600&q=75&auto=format&fit=crop","https://images.unsplash.com/photo-1508256638959-56984bf03826?w=1600&q=75&auto=format&fit=crop","https://images.unsplash.com/photo-1590055531615-f16d36ffe8ec?w=1600&q=75&auto=format&fit=crop","https://images.unsplash.com/photo-1677552883603-0b29d6810db5?w=1600&q=75&auto=format&fit=crop","https://images.unsplash.com/photo-1457530378978-8bac673b8062?w=1600&q=75&auto=format&fit=crop","https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1600&q=75&auto=format&fit=crop"];
 var MG_VERT="attribute vec2 a_position;varying vec2 v_uv;void main(){v_uv=a_position*0.5+0.5;gl_Position=vec4(a_position,0.0,1.0);}";
 var MG_FRAG=["precision highp float;",
 "uniform sampler2D u_from;uniform sampler2D u_to;uniform float u_progress;uniform vec2 u_resolution;uniform float u_fromAspect;uniform float u_toAspect;",
@@ -810,7 +907,10 @@ function fb(){var el=$("fb"),w=Math.max(180,Math.min(500,el.clientWidth||320));
 var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if($("novedades").classList.contains("on"))fbShow()},300)});
 function fbShow(){if(FB_PAGE_URL)fb();else social($("fb"),"Facebook",FBL,"fb","Facebook")}
 var mb=$("mb"),mn=$("menu");
-function cm(o){mn.classList.toggle("open",o);mb.setAttribute("aria-expanded",o);mb.setAttribute("aria-label",o?"Cerrar menú":"Abrir menú")}
+function cm(o){mn.classList.toggle("open",o);$("mnov").classList.toggle("on",o);document.documentElement.style.overflow=o?"hidden":"";mb.setAttribute("aria-expanded",o);mb.setAttribute("aria-label",o?"Cerrar menú":"Abrir menú");
+ if(o){var bt=$("bigT"),cd=$("cond");$("mnT").textContent=bt?bt.textContent.replace("°C"," °C"):"–";$("mnC").textContent=cd?cd.textContent:"";$("mnH").textContent=($("hAhora")||{}).textContent||"–";
+  $("mnNow").classList.toggle("late",$("estado").classList.contains("late"));setTimeout(function(){var a=mn.querySelector(".mn-items a.on")||mn.querySelector(".mn-items a");if(a)a.focus({preventScroll:true})},350)}}
+$("mnx").addEventListener("click",function(e){e.stopPropagation();cm(false);mb.focus()});
 mb.addEventListener("click",function(e){e.stopPropagation();cm(!mn.classList.contains("open"))});
 mn.addEventListener("click",function(e){if(e.target.closest("a"))cm(false)});
 document.addEventListener("click",function(e){if(!mn.contains(e.target))cm(false)});
@@ -840,6 +940,21 @@ sel.addEventListener("change",draw);kind.addEventListener("change",function(){sy
 per.addEventListener("change",load);
 if(window.matchMedia)window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
 syncPer();show();latest();load();setInterval(latest,300000);setInterval(load,300000);
+</script>
+<script>
+/* Menús: al pasar el cursor, cada letra sube y la reemplaza su copia desde abajo, en orden aleatorio
+   (adaptación sin React de RandomLetterSwap: 0,025 s entre letras y 0,6 s con rebote tipo resorte) */
+(function(){var STAG=.025;
+ function esc(c){return c=="&"?"&amp;":c=="<"?"&lt;":c==">"?"&gt;":c}
+ function prep(el){if(el.dataset.ls)return;var t=el.textContent.trim();if(!t)return;el.dataset.ls=1;
+  el.innerHTML='<span class="ls-sr">'+esc(t)+'</span><span class="ls" aria-hidden="true">'+t.split("").map(function(c){c=c==" "?" ":esc(c);return '<span class="ls-c"><span>'+c+'</span><span>'+c+'</span></span>'}).join("")+'</span>'}
+ function shuffle(n){var a=[],i,j,t;for(i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t}return a}
+ function swap(el,on){var cs=el.querySelectorAll(".ls-c"),o=shuffle(cs.length);
+  [].forEach.call(cs,function(c,i){c.style.setProperty("--d",(o[i]*STAG).toFixed(3)+"s")});el.classList.toggle("ls-on",on)}
+ function bind(sel,hostSel){document.querySelectorAll(sel).forEach(function(el){prep(el);var h=hostSel?el.closest(hostSel):el;if(!h||h.dataset.lsb)return;h.dataset.lsb=1;
+  var tg=function(){var a=[].slice.call(h.querySelectorAll("[data-ls]"));if(h.dataset.ls)a.push(h);return a},go=function(v){return function(){tg().forEach(function(x){swap(x,v)})}};
+  h.addEventListener("mouseenter",go(true));h.addEventListener("mouseleave",go(false));h.addEventListener("focus",go(true));h.addEventListener("blur",go(false))})}
+ [["#menu .mn-items a b","a"],["footer.sf .fg>div:nth-child(2) a"]].forEach(function(s){bind(s[0],s[1])})})();
 </script>
 </body>
 </html>
