@@ -1,0 +1,32 @@
+CÓMO AGREGAR UNA NOTICIA A LA PÁGINA DEL CECASP
+================================================
+
+Las noticias están en el archivo  noticias.json  (en la carpeta principal del repositorio).
+La página las ordena sola de la más nueva a la más antigua y muestra 6; el resto aparece con "Ver más noticias".
+
+PASOS (desde la web de GitHub, sin instalar nada)
+1. Si la noticia tiene foto: entra a la carpeta  img/noticias  → Add file → Upload files → sube la foto
+   (de preferencia .jpg y de menos de 500 KB) → Commit changes.
+2. Abre  noticias.json  → clic en el lápiz (Edit this file).
+3. Copia este bloque y pégalo justo después del primer corchet  [  :
+
+  {
+    "fecha": "2026-12-20",
+    "titulo": "Título corto de la noticia",
+    "texto": "Uno o dos párrafos con la noticia.",
+    "foto": "img/noticias/nombre-de-la-foto.jpg",
+    "enlace": "https://www.facebook.com/... (enlace a la publicación, opcional)"
+  },
+
+4. Cambia los datos. Clic en "Commit changes". En 1 o 2 minutos aparece en la página.
+
+REGLAS PARA QUE NO FALLE
+- La fecha va así: AÑO-MES-DÍA  (ej. 2026-12-20).
+- Cada noticia va entre llaves { } y se separa de la siguiente con una coma.
+  La ÚLTIMA noticia de la lista NO lleva coma después de su llave  }
+- Todo texto va entre comillas dobles " ". Si el texto necesita comillas, usa « » en lugar de " ".
+- Si no hay foto, deja  "foto": ""  (se muestra el logo del CECASP).
+- Si no hay enlace, deja  "enlace": ""
+- Para un salto de párrafo dentro del texto escribe  \n
+- Si después de guardar la sección de noticias aparece vacía, hay un error de comas o comillas:
+  revisa el archivo o pega el contenido en https://jsonlint.com para ver dónde está el error.

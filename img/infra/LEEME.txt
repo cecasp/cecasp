@@ -1,0 +1,8 @@
+Fotos de cada infraestructura (JPG horizontal, de preferencia menos de 500 KB):
+  campos.jpg        Campos experimentales        (ya está)
+  invernaderos.jpg  Invernaderos                 (ya está)
+  siembra.jpg       Estación de siembra mecanizada (ya está)
+  reservorio.jpg    Reservorio                   (FALTA)
+  compostaje.jpg    Área de compostaje           (FALTA)
+  maquinaria.jpg    Maquinaria agrícola          (FALTA)
+Mientras falte una foto, la ficha muestra un ícono. Con solo subir el archivo con ese nombre aparece la foto.
