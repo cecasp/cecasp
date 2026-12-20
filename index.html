@@ -358,6 +358,10 @@ body.fg-reveal #menu li:nth-child(1){transition-delay:.3s}body.fg-reveal #menu l
 @media(max-width:900px){.wx .wx-orb{width:280px;height:280px;margin:-140px 0 0 -140px}.wx.alba .wx-orb,.wx.tarde .wx-orb{width:300px;height:300px;margin:-150px 0 0 -150px}
  .wx.noche .wx-orb{width:170px;height:170px;margin:-85px 0 0 -85px}.wx .wx-rays{width:760px;height:760px;margin:-380px 0 0 -380px}.wx-orb i{display:none}}
 @media(prefers-reduced-motion:reduce){.wx *{animation:none!important}}
+/* celular: cielo sin nubes en movimiento ni rayos girando (ahorra batería y evita tirones) */
+@media(max-width:900px){.wx-haze i{animation:none;filter:blur(18px)}.wx-haze i:nth-child(1){left:-15%}.wx-haze i:nth-child(2){left:45%}.wx-haze i:nth-child(3){left:5%}.wx-rays{animation:none}}
+/* quien pide "reducir movimiento" en su equipo ve el contenido sin desplazamientos */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rev{opacity:1;transform:none;transition:none}.fc{transition:opacity .3s,box-shadow .3s}.tile img{transition:none}.tile:hover img{transform:none}.dot{animation:none}}
 </style></head><body>
 
 <nav id="nav"><div class="wrap nbar">
@@ -474,7 +478,7 @@ body.fg-reveal #menu li:nth-child(1){transition-delay:.3s}body.fg-reveal #menu l
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const M={bambu:'modelos/bambu.glb',ferti:'modelos/ferti.glb',vivero:'modelos/vivero.glb',hidro:'modelos/hidro.glb'},tasks=[];let last=performance.now();
 /* cada .glb se descarga una sola vez */
 const BUF={},getBuf=k=>BUF[k]||(BUF[k]=fetch(M[k]).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).catch(e=>{delete BUF[k];throw e}));
@@ -534,12 +538,14 @@ const INFO={bambu:['Invernadero bambú','Estructura eco-amigable adaptada al cli
  ferti:['Invernadero fertirriego','Área automatizada de producción de hortalizas de alta precisión.',['[Riego por goteo]','[Dosificación de nutrientes]','[Monitoreo de humedad]'],'#38bdf8']};
 function buildViewer(){
  const box=$('#viewer'),cv=$('#vCv'),r=mkR(cv),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1.33,.03,120);
- r.setPixelRatio(Math.min(devicePixelRatio*1.5,3));r.toneMapping=THREE.NeutralToneMapping;
+ r.setPixelRatio(Math.min(devicePixelRatio*1.5,innerWidth<900?2:3));r.toneMapping=THREE.NeutralToneMapping;
  const aniso=r.capabilities.getMaxAnisotropy();
  sc.fog=new THREE.Fog(0x0e1a14,40,90);lights(sc,8,.6);fit(box,r,cam);
  const base=mesh(new THREE.CylinderGeometry(4.6,4.8,.3,36),mat(0x8f8466));base.position.y=-.15;base.receiveShadow=true;sc.add(base);
  const pivot=new THREE.Group();sc.add(pivot);const cache={},loader=new GLTFLoader();
- let cur=null,tok=0,vis=false,started=false,idle=0,still=false,xray=false,signI=0;
+ let cur=null,tok=0,vis=false,started=false,idle=0,still=false,xray=false,signI=0,dirty=true;
+ /* solo se vuelve a dibujar cuando algo cambia (cámara en movimiento, otro modelo, rayos X o cambio de tamaño) */
+ new ResizeObserver(()=>{dirty=true;if(vis&&cur)r.render(sc,cam)}).observe(box);
  const g={ry:.6,rx:.35,dist:13,t:new THREE.Vector3(0,1.6,0)},c={ry:.6,rx:.35,dist:13,t:new THREE.Vector3(0,1.6,0)};
  const reset=()=>{g.ry=.6;g.rx=.35;g.dist=13;g.t.set(0,1.6,0);still=false;idle=0};
   const SIGN=/letrero|cartel|banner/i;
@@ -553,14 +559,14 @@ function buildViewer(){
   o.position.set(-ct.x,-b.min.y,-ct.z);w.scale.setScalar(6/Math.max(s.x,s.y,s.z,1e-6));w.userData.fb=fb;w.userData.signs=signs;return w};
  const load=k=>cache[k]?Promise.resolve(cache[k]):new Promise(res=>{let done=false;const ok=(o,fb)=>{if(done)return;done=true;res(cache[k]=norm(o,fb))},fb=e=>{if(e)console.error(e);try{ok(makeGH(5,7,2),true)}catch(x){console.error(x)}};
   if(!M[k])return fb();getBuf(k).then(buf=>loader.parse(buf,'',gl=>{try{ok(gl.scene,false)}catch(e){fb(e)}},fb)).catch(fb)});
- const applyX=()=>{if(!cur)return;cur.traverse(m=>{if(!m.isMesh)return;(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>{if(x&&x.userData.o0!==undefined)x.opacity=xray?Math.min(x.userData.o0,.08):x.userData.o0})})};
+ const applyX=()=>{if(!cur)return;cur.traverse(m=>{if(!m.isMesh)return;(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>{if(x&&x.userData.o0!==undefined)x.opacity=xray?Math.min(x.userData.o0,.08):x.userData.o0})});dirty=true};
  const cards=$('#ghcards');
  for(const k of Object.keys(INFO)){const [n,s,f,col]=INFO[k],b=document.createElement('button');b.className='gh';b.dataset.k=k;b.style.setProperty('--c',col);
   b.innerHTML='<h4>'+n+'</h4><p>'+s+'</p><div class="more"><b>Características clave</b><ul>'+f.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';b.onclick=()=>{started=true;show(k)};cards.appendChild(b)}
  async function show(k){const my=++tok;document.querySelectorAll('.gh').forEach(t=>t.classList.toggle('on',t.dataset.k===k));$('#vtitle').textContent=INFO[k][0];
   cv.style.opacity=0;$('#vload').style.display='block';
   const [m]=await Promise.all([load(k),new Promise(x=>setTimeout(x,320))]);if(my!==tok)return;
-  if(cur)pivot.remove(cur);cur=m;pivot.add(m);signI=0;reset();applyX();$('#note').hidden=!m.userData.fb;$('#vload').style.display='none';cv.style.opacity=1}
+  if(cur)pivot.remove(cur);cur=m;pivot.add(m);dirty=true;signI=0;reset();applyX();$('#note').hidden=!m.userData.fb;$('#vload').style.display='none';cv.style.opacity=1}
  function focusSign(){if(!cur)return;const s=cur.userData.signs||[];if(!s.length){const n=$('#note');n.textContent='Este modelo no tiene cartel';n.hidden=false;setTimeout(()=>{n.textContent='Modelo en preparación';n.hidden=!cur.userData.fb},1800);return}
   const m=s[signI++%s.length];cur.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(m),ctr=b.getCenter(new THREE.Vector3()),sz=b.getSize(new THREE.Vector3()),n=new THREE.Vector3(0,0,1),na=m.geometry.attributes.normal;
   if(na)n.fromBufferAttribute(na,0).transformDirection(m.matrixWorld);else if(sz.x<sz.z)n.set(1,0,0);
@@ -583,7 +589,8 @@ function buildViewer(){
  $('#xray').onclick=e=>{xray=!xray;e.currentTarget.classList.toggle('on',xray);applyX()};
  const big=()=>{const on=box.classList.toggle('big');document.body.style.overflow=on?'hidden':'';$('#big').textContent=on?'✕':'⛶'};
  $('#big').onclick=big;addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('big'))big()});
- tasks.push(dt=>{if(!vis)return;idle=Math.max(0,idle-dt);if(!idle&&!ps.size&&!still)g.ry+=dt*.25;
+ tasks.push(dt=>{if(!vis)return;idle=Math.max(0,idle-dt);if(!idle&&!ps.size&&!still&&!RM)g.ry+=dt*.25;
+  if(!dirty&&Math.abs(g.ry-c.ry)+Math.abs(g.rx-c.rx)+Math.abs(g.dist-c.dist)+g.t.distanceTo(c.t)<1e-4)return;dirty=false;
   const f=1-Math.exp(-dt*7);c.ry+=(g.ry-c.ry)*f;c.rx+=(g.rx-c.rx)*f;c.dist+=(g.dist-c.dist)*f;c.t.lerp(g.t,f);
   cam.position.set(c.t.x+c.dist*Math.cos(c.rx)*Math.sin(c.ry),c.t.y+c.dist*Math.sin(c.rx),c.t.z+c.dist*Math.cos(c.rx)*Math.cos(c.ry));cam.lookAt(c.t);cam.updateMatrixWorld();r.render(sc,cam)})}
 
@@ -602,21 +609,25 @@ function buildFan(){
   requestAnimationFrame(()=>{shown=true;lay();setTimeout(()=>cs.forEach(c=>c.style.transitionDelay=''),1500)})},{threshold:.2}).observe(fan);
  addEventListener('resize',lay);lay()}
 
-/* Estación: los 4 pasos giran en un anillo 3D; avanza solo cada 4,5 s y se detiene al pasar el cursor */
+/* Estación: los 4 pasos giran en un anillo 3D; avanza solo cada 4,5 s mientras nadie lo use:
+   se pausa con el cursor o el foco del teclado, y deja de girar solo en cuanto el usuario lo toca o elige un paso.
+   Con "reducir movimiento" no avanza solo y el cambio de paso es inmediato. */
 function buildOrbit(){
  const o=$('#orbit');if(!o)return;const cs=[...o.querySelectorAll('.oc')],tabs=[...o.querySelectorAll('.otab')],n=cs.length,step=360/n;
- let rot=0,target=0,cur=0,paused=false,vis=false,t=0;
+ let rot=0,target=0,cur=0,paused=false,vis=false,t=0,user=false;
  const draw=()=>{const r=Math.min(380,o.clientWidth*.36);
   cs.forEach((c,i)=>{const a=(i*step+rot)*Math.PI/180,f=(Math.cos(a)+1)/2;
    c.style.transform=`translate3d(${Math.sin(a)*r}px,0,${(Math.cos(a)-1)*r}px) rotateY(${-Math.sin(a)*18}deg)`;
    c.style.opacity=(.2+.8*Math.sqrt(f)).toFixed(3);c.classList.toggle('front',f>.97)})};
  const go=k=>{cur=(k%n+n)%n;let g=-cur*step;while(g-rot>180)g-=360;while(g-rot<-180)g+=360;target=g;t=0;tabs.forEach((b,i)=>b.classList.toggle('on',i===cur))};
- cs.forEach((c,i)=>c.addEventListener('click',()=>go(i)));tabs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
- $('#oPrev').onclick=()=>go(cur-1);$('#oNext').onclick=()=>go(cur+1);
+ const pick=k=>{user=true;go(k)};
+ cs.forEach((c,i)=>c.addEventListener('click',()=>pick(i)));tabs.forEach((b,i)=>b.addEventListener('click',()=>pick(i)));
+ $('#oPrev').onclick=()=>pick(cur-1);$('#oNext').onclick=()=>pick(cur+1);
  o.addEventListener('mouseenter',()=>paused=true);o.addEventListener('mouseleave',()=>paused=false);
- let sx=null;o.addEventListener('pointerdown',e=>sx=e.clientX);o.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40)go(cur+(e.clientX<sx?1:-1));sx=null});
+ o.addEventListener('focusin',()=>paused=true);o.addEventListener('focusout',()=>paused=false);
+ let sx=null;o.addEventListener('pointerdown',e=>{sx=e.clientX;user=true});o.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40)go(cur+(e.clientX<sx?1:-1));sx=null});
  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(o);
- tasks.push(dt=>{if(!vis)return;if(!paused&&(t+=dt)>4.5)go(cur+1);const d=target-rot;if(Math.abs(d)>.02){rot+=d*(1-Math.exp(-dt*5));draw()}});
+ tasks.push(dt=>{if(!vis)return;if(!paused&&!user&&!RM&&(t+=dt)>4.5)go(cur+1);const d=target-rot;if(Math.abs(d)>.02){rot=RM?target:rot+d*(1-Math.exp(-dt*5));draw()}});
  go(0);rot=target;draw();addEventListener('resize',draw)}
 
 try{buildOrbit()}catch(e){console.error('pasos',e)}
@@ -625,11 +636,13 @@ try{buildViewer()}catch(e){console.error('viewer',e)}
 requestAnimationFrame(function loop(now){const dt=Math.min(.05,(now-last)/1e3);last=now;for(const f of tasks){try{f(dt)}catch(e){console.error(e)}}requestAnimationFrame(loop)});
 </script>
 <script>
-/* Introducción: el logotipo se forja letra por letra (con chispas) y vuela al "CECASP" del menú. Solo en pantallas grandes; se salta con un clic o una tecla */
+/* Introducción: el logotipo se forja letra por letra (con chispas) y vuela al "CECASP" del menú. Solo en pantallas grandes,
+   solo la primera vez por sesión del navegador (al recargar o volver de estacion.html no se repite); se salta con un clic o una tecla */
 (function(){var logo=document.querySelector('.brand span');
  if(!logo||!document.body.animate||document.hidden||innerWidth<1024||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- var NAME='CECASP',FIRST=.3,EVERY=.17,STRIKE=.42,HOLD=1.0,FLIGHT=.6,SPK=9;
- var strikeAt=function(i){return FIRST+i*EVERY},impactAt=function(i){return strikeAt(i)+STRIKE*.35},DOT_AT=strikeAt(NAME.length)+.06,DOT_IMP=DOT_AT+.48,HAND=DOT_IMP+HOLD;
+ try{if(sessionStorage.getItem('cecasp-intro'))return;sessionStorage.setItem('cecasp-intro','1')}catch(e){}
+ var NAME='CECASP',FIRST=.3,EVERY=.12,STRIKE=.36,HOLD=.35,FLIGHT=.6,SPK=9,DROP=.57;
+ var strikeAt=function(i){return FIRST+i*EVERY},impactAt=function(i){return strikeAt(i)+STRIKE*.35},DOT_AT=strikeAt(NAME.length)+.06,DOT_IMP=DOT_AT+DROP*.7,HAND=DOT_IMP+HOLD;
  var COOL=['#FFF6DD','#FFD49A','#e2b35b','#F5F3EF'],GLOW=['0 0 34px rgba(255,214,150,.95)','0 0 22px rgba(226,179,91,.6)','0 0 8px rgba(226,179,91,.2)','0 0 0 rgba(226,179,91,0)'];
  function rnd(n){var x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
  function sparks(seed,n){var h='';for(var i=0;i<n;i++)h+='<i data-s="'+seed+'" data-i="'+i+'"></i>';return '<span class="sp">'+h+'</span>'}
@@ -659,7 +672,7 @@ requestAnimationFrame(function loop(now){const dt=Math.min(.05,(now-last)/1e3);l
    fire(L,impactAt(i));later(impactAt(i),function(){jolt(2)})});
   var dot=Ls[NAME.length],dc=dot.querySelector('.ch');
   A_(dc,[{opacity:0},{opacity:1}],{duration:50,delay:DOT_AT*1000,fill:'both'});
-  A_(dc,[{transform:'translateY(-1.6em)',offset:0},{transform:'translateY(0)',offset:.7},{transform:'translateY(-.06em)',offset:.85},{transform:'translateY(0)',offset:1}],{duration:680,delay:DOT_AT*1000,fill:'both',easing:'ease-in'});
+  A_(dc,[{transform:'translateY(-1.6em)',offset:0},{transform:'translateY(0)',offset:.7},{transform:'translateY(-.06em)',offset:.85},{transform:'translateY(0)',offset:1}],{duration:DROP*1000,delay:DOT_AT*1000,fill:'both',easing:'ease-in'});
   fire(dot,DOT_IMP);later(DOT_IMP,function(){jolt(3.5)});
   A_(sp.querySelector('.sub'),[{opacity:0,letterSpacing:'.6em'},{opacity:1,letterSpacing:'.32em'}],{duration:800,delay:strikeAt(1)*1000,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
   later(HAND,handoff)}
@@ -709,7 +722,7 @@ requestAnimationFrame(function loop(now){const dt=Math.min(.05,(now-last)/1e3);l
   else{p=cl((h-7.5)/9.5);X=18+p*66;Y=34-Math.sin(Math.PI*p)*20}
   ["wxOrb","wxRays"].forEach(function(id){var e=document.getElementById(id);e.style.setProperty("--x",X.toFixed(1)+"%");e.style.setProperty("--y",Y.toFixed(1)+"%")});
   wx.style.setProperty("--gx",X.toFixed(1)+"%");
-  var r=document.getElementById("wxRain");if(llueve&&!r.childElementCount){var s="";for(var i=0;i<110;i++){var c=Math.random()<.25;
+  var r=document.getElementById("wxRain");if(llueve&&!r.childElementCount){var s="";for(var i=0,nGotas=innerWidth<900?50:110;i<nGotas;i++){var c=Math.random()<.25;
    s+='<b style="left:'+(Math.random()*115).toFixed(1)+'%;--l:'+(c?70+Math.random()*50:30+Math.random()*30).toFixed(0)+'px;--t:'+(c?.45+Math.random()*.2:.7+Math.random()*.4).toFixed(2)+'s;--dl:-'+(Math.random()*2).toFixed(2)+'s;opacity:'+(c?.9:.5)+'"></b>'}r.innerHTML=s}
   if(!llueve)r.innerHTML=""}
  window.wxSim=aplicar;
