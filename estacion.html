@@ -185,7 +185,25 @@ footer{background:var(--f9);color:var(--dm)}.copy{border-color:var(--dl)}.fc h3{
 .sx-rain{position:absolute;inset:0;z-index:-3;display:none;overflow:hidden}
 .sx.llueve .sx-rain{display:block}
 .sx-rain b{position:absolute;top:-20%;width:1.2px;height:var(--l);background:linear-gradient(180deg,rgba(220,232,245,0),rgba(220,232,245,.6));transform:rotate(10deg);animation:fall var(--t) linear var(--dl) infinite;filter:blur(.3px)}
+.sx-rain b{width:var(--w,1.2px);transform:rotate(var(--r,10deg));animation-name:fall2}
 @keyframes fall{to{transform:translate(-14vh,135vh) rotate(10deg)}}
+@keyframes fall2{to{transform:translate(var(--dx,-14vh),135vh) rotate(var(--r,10deg))}}
+/* intensidad: leve casi sin oscurecer; fuerte y muy fuerte más oscuros, con bruma al fondo; muy fuerte con relámpagos */
+.sx.lv1:not(.noche) .sx-photo{filter:saturate(.55) contrast(1) brightness(.75) blur(.4px)}
+.sx.lv1:not(.noche) .sx-grade{opacity:.55}
+.sx.lv3 .sx-photo{filter:saturate(.22) contrast(1.05) brightness(.46) blur(1.2px)}
+.sx.lv4 .sx-photo{filter:saturate(.15) contrast(1.1) brightness(.36) blur(1.8px)}
+.sx.noche.lv3 .sx-photo{filter:saturate(.2) contrast(1.1) brightness(.34) blur(1.2px)}.sx.noche.lv4 .sx-photo{filter:saturate(.12) contrast(1.12) brightness(.28) blur(1.8px)}
+.sx.lv3 .sx-rain::after,.sx.lv4 .sx-rain::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(190,205,215,.22));filter:blur(8px)}
+.sx-flash{position:absolute;inset:0;z-index:-3;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 30% 10%,rgba(235,242,255,.9),rgba(200,215,240,.35) 45%,transparent 75%);mix-blend-mode:screen}
+.sx.lv4 .sx-flash{animation:flash 9s linear infinite}
+@keyframes flash{0%,61%,64%,66%,100%{opacity:0}62%{opacity:.85}65%{opacity:.5}}
+.sx-lv{display:flex;align-items:center;gap:4px;margin-top:8px;font:600 11px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#dce6e0}
+.sx-lv[hidden]{display:none}.sx-lv span{margin-right:6px}
+.sx-lv i{width:16px;height:6px;border-radius:3px;background:rgba(255,255,255,.22)}
+.sx-lv.l1 i:nth-of-type(-n+1),.sx-lv.l2 i:nth-of-type(-n+2),.sx-lv.l3 i:nth-of-type(-n+3),.sx-lv.l4 i{background:#9fd3ff}
+.sx-lv.l3 i:nth-of-type(-n+3),.sx-lv.l4 i{background:#ffc24d}.sx-lv.l4 i{background:#ff7a59}
+.sx-lv em{font-style:normal;margin-left:6px;color:#fff}
 /* contraste: sombras suaves detrás del texto y de la temperatura, viñeta en los bordes */
 .sx-shade{position:absolute;inset:0;z-index:-2;pointer-events:none;
  background:linear-gradient(90deg,rgba(4,10,7,.82) 0%,rgba(4,10,7,.6) 26%,rgba(4,10,7,.18) 50%,rgba(4,10,7,0) 62%),
@@ -297,7 +315,7 @@ footer{background:var(--f9);color:var(--dm)}.copy{border-color:var(--dl)}.fc h3{
  .sx-shade{background:linear-gradient(180deg,rgba(4,10,7,.62) 0%,rgba(4,10,7,.45) 40%,rgba(4,10,7,.55) 70%,rgba(4,10,7,.75) 100%);box-shadow:inset 0 0 120px 20px rgba(0,0,0,.45)}.sx-photo{background-position:42% 40%}.sx-orb{--x:80%!important}}
 @media(max-width:700px){.vc,.vc.w4,.vc.w6{grid-column:1/-1}.ttwo{grid-template-columns:1fr;gap:20px}.eqp{grid-template-columns:auto 1fr}.eqs{border:0;padding:0}.vc{min-height:0}}
 @media(max-width:460px){.sx-t{font-size:104px}.sx-cond b{font-size:20px}.sx-pill{padding:8px 12px}.vv{font-size:64px}.vv.m{font-size:48px}.vc{padding:22px;border-radius:24px}.batt{width:124px}.sx-down{display:none}.vc.w6 .vh em{display:none}}
-@media(prefers-reduced-motion:reduce){.sx-photo,.sx-haze i,.sx-rain b,.sx-orb,.sx-stars,.ray,.drp line,.flt,.vc,.wave,.wave svg,.anemo .rt,.sunb .rt,.rainb,.sprout,.vbar i,.batt i,.dirc .ar,.sx-down i::after{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.sx-flash{display:none}.sx-photo,.sx-haze i,.sx-rain b,.sx-orb,.sx-stars,.ray,.drp line,.flt,.vc,.wave,.wave svg,.anemo .rt,.sunb .rt,.rainb,.sprout,.vbar i,.batt i,.dirc .ar,.sx-down i::after{animation:none!important}}
 
 
 
@@ -536,7 +554,7 @@ nav#menu .mn-items a>i{width:44px;font:inherit;letter-spacing:0;color:#c8d3cc}na
 <div class="view" id="inicio"><section class="sx dia" id="sx">
  <div class="sx-photo" aria-hidden="true"></div><div class="sx-grade" aria-hidden="true"></div><div class="sx-stars" aria-hidden="true"></div>
  <div class="sx-haze" aria-hidden="true"><i></i><i></i><i></i></div><div class="sx-rays" id="rays" aria-hidden="true"></div><div class="sx-orb" id="orb" aria-hidden="true"><i></i><i></i></div>
- <div class="sx-rain" id="rain" aria-hidden="true"></div><div class="sx-shade" aria-hidden="true"></div><div class="sx-fade" aria-hidden="true"></div>
+ <div class="sx-rain" id="rain" aria-hidden="true"></div><div class="sx-flash" aria-hidden="true"></div><div class="sx-shade" aria-hidden="true"></div><div class="sx-fade" aria-hidden="true"></div>
  <div class="wrap sx-in">
   <div class="sx-txt"><p class="eyebrow"><i></i>Estación meteorológica · Piura, Perú</p>
   <h1>El clima de la estación, <em>al día</em></h1>
@@ -545,7 +563,7 @@ nav#menu .mn-items a>i{width:44px;font:inherit;letter-spacing:0;color:#c8d3cc}na
   <p class="hx-btns"><a class="btn sun" href="#resumen">Ver resumen del día</a><a class="btn ghost" href="#parametros">Ver gráficas</a></p></div>
   <div class="sx-now" aria-live="polite"><div class="sx-lbl">Ahora en el CECASP · <span id="hAhora">–</span></div>
    <div class="sx-t" id="bigT">–</div><div class="sx-mm" id="mmT"></div>
-   <div class="sx-cond"><span id="condI"></span><div><b id="cond">Cargando…</b><small id="condX"></small></div></div>
+   <div class="sx-cond"><span id="condI"></span><div><b id="cond">Cargando…</b><small id="condX"></small><div class="sx-lv" id="lvM" hidden><span>Intensidad</span><i></i><i></i><i></i><i></i><em id="lvT"></em></div></div></div>
    <div class="sx-pills" id="pills"></div></div>
  </div>
  <a class="sx-down" href="#lect" aria-label="Bajar a la última lectura"><span>Última lectura</span><i></i></a>
@@ -605,7 +623,7 @@ nav#menu .mn-items a>i{width:44px;font:inherit;letter-spacing:0;color:#c8d3cc}na
 
 <footer id="contacto" class="sf"><div class="wrap"><div class="fg">
 <div><div class="fb2"><img src="img/logo.jpg" alt=""><span>CECASP</span></div><p style="max-width:380px;margin:0">Centro de Experimentación y Capacitación en Agricultura Sostenible y de Precisión. Proyecto realizado por la IILA con financiamiento de la Cooperación italiana, en la Universidad Nacional de Piura.</p></div>
-<div><h4>Explora</h4><a href="index.html#inicio">Página principal</a><a href="#resumen">Resumen del día</a><a href="#parametros">Gráficas y datos</a><a href="index.html#visitas">Agendar visita</a></div>
+<div><h4>Explora</h4><a href="index.html#inicio">Página principal</a><a href="#resumen">Resumen del día</a><a href="#parametros">Gráficas y datos</a><a href="index.html#contacto">Contacto</a></div>
 <div><h4>Contacto</h4>
 <a class="ctl" href="mailto:agrososteniblepiura@gmail.com"><i class="gm"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4caf50" d="M45 16.2l-5 2.75-5 4.75V40h7c1.66 0 3-1.34 3-3V16.2z"/><path fill="#1e88e5" d="M3 16.2l3.61 1.71L13 23.7V40H6c-1.66 0-3-1.34-3-3V16.2z"/><path fill="#e53935" d="M35 11.2l-11 8.25-11-8.25-1 5.8 1 6.7 11 8.25 11-8.25 1-6.7z"/><path fill="#c62828" d="M3 12.3v3.9l10 7.5V11.2L9.88 8.86A4.24 4.24 0 0 0 3 12.24z"/><path fill="#fbc02d" d="M45 12.3v3.9l-10 7.5V11.2l3.12-2.34A4.24 4.24 0 0 1 45 12.24z"/></svg></i>agrososteniblepiura@gmail.com</a>
 <a class="ctl" href="https://www.facebook.com/profile.php?id=61556795847342" target="_blank" rel="noopener noreferrer"><i class="fbk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 22v-8.2h2.8l.42-3.2H14.2V8.55c0-.93.26-1.56 1.6-1.56h1.7V4.13a22.8 22.8 0 0 0-2.48-.13c-2.46 0-4.14 1.5-4.14 4.25v2.36H8.1v3.2h2.78V22z"/></svg></i>Facebook</a>
@@ -692,21 +710,34 @@ var ICW={sol:'<svg viewBox="0 0 64 64"><g class="ray" stroke="#ffd447" stroke-wi
  lluvia:'<svg viewBox="0 0 64 64">'+NUBE.replace('M18 54','M18 44').replace('0 0 0-22','0 0 0-22')+'<g class="drp" stroke="#9fd3ff" stroke-width="3.5" stroke-linecap="round"><line x1="24" y1="50" x2="21" y2="58"/><line x1="34" y1="50" x2="31" y2="58"/><line x1="44" y1="50" x2="41" y2="58"/></g></svg>',
  luna:'<svg viewBox="0 0 64 64"><path d="M40 10a22 22 0 1 0 14 36A18 18 0 0 1 40 10z" fill="#f6f1dc"/><circle cx="52" cy="14" r="1.6" fill="#fff"/><circle cx="12" cy="20" r="1.2" fill="#fff"/></svg>'};
 function horaNum(ts){return +ts.slice(11,13)+ts.slice(14,16)/60}
-function cielo(L){var h=horaNum(L.ts),f=h<5.5||h>=19?"noche":h<7.5?"alba":h<17?"dia":"tarde",sun=n(L.sun),rf=n(L.rf),
+/* Intensidad de lluvia: rf = mm caídos en el intervalo de 30 min, así que mm/h = rf × 2.
+   Umbrales (mm/h) según la escala habitual de los servicios meteorológicos:
+   leve ≤ 2 · moderada ≤ 15 · fuerte ≤ 30 · muy fuerte > 30.
+   Para probarla sin esperar a que llueva: estacion.html#lluvia-leve, #lluvia-moderada, #lluvia-fuerte o #lluvia-muy-fuerte */
+var NIVEL=["","Lluvia leve","Lluvia moderada","Lluvia fuerte","Lluvia muy fuerte"],SIMR={"leve":0.4,"moderada":3,"fuerte":10,"muy-fuerte":20};
+function nivelLluvia(mmh){return mmh<=0?0:mmh<=2?1:mmh<=15?2:mmh<=30?3:4}
+function simular(L){var m=/^#lluvia-(leve|moderada|fuerte|muy-fuerte)$/.exec(location.hash);if(!m)return L;var o={};for(var k in L)o[k]=L[k];o.rf=SIMR[m[1]];o.leaf=0;o.rh=Math.max(90,n(L.rh)||0);return o}
+function cielo(L){L=simular(L);var h=horaNum(L.ts),f=h<5.5||h>=19?"noche":h<7.5?"alba":h<17?"dia":"tarde",sun=n(L.sun),rf=n(L.rf),
  cs=Math.max(0,1050*Math.sin(Math.PI*(h-6)/12.5)),ra=cs>120&&sun!=null?sun/cs:null,
  lf_=n(L.leaf),rh_=n(L.rh),llueve=rf!=null&&rf>0&&(lf_==null||lf_<=10)&&(rh_==null||rh_>=85),icon=llueve?"lluvia":f=="noche"?"luna":ra==null?"parcial":ra>.68?"sol":ra>.38?"parcial":"nube",
- txt=llueve?"Lloviendo":f=="noche"?"Noche en el campo":ra==null?(f=="alba"?"Amanece":"Atardece"):ra>.68?"Soleado":ra>.38?"Parcialmente nublado":"Nublado",
+ mmh=llueve?rf*2:0,lvl=nivelLluvia(mmh),
+ txt=llueve?NIVEL[lvl]:f=="noche"?"Noche en el campo":ra==null?(f=="alba"?"Amanece":"Atardece"):ra>.68?"Soleado":ra>.38?"Parcialmente nublado":"Nublado",
  nub=llueve?.95:f=="noche"?.35:ra==null?.45:ra>.68?.12:ra>.38?.55:.95,ex=[],t=n(L.temp),rh=n(L.rh),w=n(L.was);
+ if(llueve)ex.push("≈ "+(mmh<10?mmh.toFixed(1).replace(".",","):Math.round(mmh))+" mm/h");
  if(t!=null){if(t>=32)ex.push("calor intenso");else if(t>=28)ex.push("caluroso");else if(t<=18)ex.push("fresco");else ex.push("templado")}
  if(rh!=null){if(rh>=90)ex.push("aire muy húmedo");else if(rh<=40)ex.push("aire seco")}
  if(w!=null&&w>=20)ex.push("ventoso");else if(w!=null&&w<3)ex.push("sin viento");
- return {f:f,h:h,nub:nub,llueve:llueve,gris:f=="dia"&&ra!=null&&ra<=.38,icon:icon,txt:txt,ex:ex.join(" · ")}}
+ return {f:f,h:h,nub:nub,llueve:llueve,lvl:lvl,mmh:mmh,gris:f=="dia"&&ra!=null&&ra<=.38,icon:icon,txt:txt,ex:ex.join(" · ")}}
 function pill(ic,l,v){return '<div class="sx-pill"><svg viewBox="0 0 24 24">'+IC[ic]+'</svg><span>'+l+'</span><b>'+v+'</b></div>'}
-function lluvia(si){var r=$("rain");if(!si){r.innerHTML="";return}if(r.childElementCount)return;var h="";
- for(var i=0;i<110;i++){var near=Math.random()<.25;h+='<b style="left:'+(Math.random()*115).toFixed(1)+'%;--l:'+(near?70+Math.random()*50:30+Math.random()*30).toFixed(0)+'px;--t:'+(near?.45+Math.random()*.2:.7+Math.random()*.4).toFixed(2)+'s;--dl:-'+(Math.random()*2).toFixed(2)+'s;opacity:'+(near?.9:.5)+'"></b>'}
+function lluvia(lv){var r=$("rain");lv=lv||0;if(String(lv)===r.dataset.lv)return;r.dataset.lv=lv;if(!lv){r.innerHTML="";return}
+ /* por nivel: cantidad de gotas, largo, rapidez (s), inclinación (°) y grosor (px) */
+ var N=[0,45,110,200,300][lv],LEN=[0,28,48,66,86][lv],SP=[1,1.25,.95,.75,.6][lv],ROT=[0,6,10,14,18][lv],WD=[0,1,1.2,1.5,1.8][lv],h="";
+ for(var i=0;i<N;i++){var near=Math.random()<.25,l=near?LEN*1.6+Math.random()*LEN:LEN*.7+Math.random()*LEN*.5;
+  h+='<b style="left:'+(Math.random()*125-5).toFixed(1)+'%;--l:'+l.toFixed(0)+'px;--w:'+(near?WD*1.3:WD).toFixed(1)+'px;--r:'+ROT+'deg;--dx:-'+(ROT*1.4).toFixed(0)+'vh;--t:'+((near?.5:.8)*SP+Math.random()*.25*SP).toFixed(2)+'s;--dl:-'+(Math.random()*2).toFixed(2)+'s;opacity:'+(near?.9:.5)+'"></b>'}
  r.innerHTML=h}
-function portada(L){var c=cielo(L),sx=$("sx"),o=$("orb"),p;
- sx.className="sx "+c.f+(c.gris?" gris":"")+(c.llueve?" llueve":"");sx.style.setProperty("--haze",c.llueve?.75:c.gris?.6:c.f=="noche"?.3:c.f=="dia"?Math.max(.08,c.nub*.6):.35);lluvia(c.llueve);
+var LASTL=null;addEventListener("hashchange",function(){if(LASTL&&/^#lluvia-|^#inicio$|^$/.test(location.hash))portada(LASTL)});
+function portada(L){LASTL=L;var c=cielo(L),sx=$("sx"),o=$("orb"),p;
+ sx.className="sx "+c.f+(c.gris?" gris":"")+(c.llueve?" llueve lv"+c.lvl:"");sx.style.setProperty("--haze",c.llueve?.75:c.gris?.6:c.f=="noche"?.3:c.f=="dia"?Math.max(.08,c.nub*.6):.35);lluvia(c.llueve?c.lvl:0);
  if(c.f=="noche"){var hh=c.h<12?c.h+24:c.h;p=cl((hh-19)/10.5)}else p=cl((c.h-5.5)/13.5);
  var X=c.f=="noche"?30+p*26:50+p*42,Y=c.f=="noche"?24-Math.sin(Math.PI*p)*9:50-Math.sin(Math.PI*p)*36;
  if(c.f=="tarde"){var q=cl((c.h-17)/2);X=60+q*4;Y=44+q*13}else if(c.f=="alba"){var q=cl((c.h-5.5)/2);X=58+q*4;Y=57-q*13}
@@ -717,6 +748,7 @@ function portada(L){var c=cielo(L),sx=$("sx"),o=$("orb"),p;
  $("hAhora").textContent=dm(L.ts);
  $("mmT").innerHTML='<span class="lo">↓ Mín <b>'+fmt("dmintemp",L.dmintemp)+'°</b></span><span class="hi">↑ Máx <b>'+fmt("dmaxtemp",L.dmaxtemp)+'°</b></span>';
  $("condI").innerHTML=ICW[c.icon];$("cond").textContent=c.txt;$("condX").textContent=c.ex;
+ var lm=$("lvM");lm.hidden=!c.llueve;lm.className="sx-lv l"+(c.llueve?c.lvl:0);$("lvT").textContent=c.llueve?NIVEL[c.lvl].replace("Lluvia ",""):"";
  $("pills").innerHTML=pill("h","Humedad",fmt("rh",L.rh)+" %")+pill("w","Viento",fmt("was",L.was)+" km/h "+rumbo(n(L.wdir)))+pill("s","Sol",fmt("sun",L.sun)+" W/m²")}
 // ---- Última lectura: galería con transición de ruido ----
 // Adaptación sin React de morph-gallery.tsx: un solo pase de shader WebGL mezcla dos fotos
