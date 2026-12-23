@@ -12,7 +12,7 @@ try:   # fotos HEIC de iPhone, si Drive no las pudo convertir
 except ImportError:
     pass
 
-API = os.getenv("API_NOTICIAS", "__API__")   # programa de la hoja: apps-script/Codigo.gs
+API = os.getenv("API_NOTICIAS", "https://script.google.com/macros/s/AKfycbyRFn3TsOS9m9U4CeNESvnAQyCGTpRdkZQVfUfuxCOpmX88ntduXyJPkD-xHH-uQoukjg/exec")   # programa de la hoja: apps-script/Codigo.gs
 SALIDA, FOTOS = "data/noticias.json", "data/noticias"
 COLUMNAS = ["fecha", "titulo", "texto", "foto", "facebook", "publicar"]
 ANCHO = 1400

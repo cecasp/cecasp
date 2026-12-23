@@ -4,7 +4,7 @@
    Si Google no responde o la hoja no se puede leer, se queda la copia guardada.
    Si no hay noticias, la página muestra solo el recuadro de Facebook. */
 (function(){
-var API="__API__";   /* programa de la hoja: apps-script/Codigo.gs */
+var API="https://script.google.com/macros/s/AKfycbyRFn3TsOS9m9U4CeNESvnAQyCGTpRdkZQVfUfuxCOpmX88ntduXyJPkD-xHH-uQoukjg/exec";   /* programa de la hoja: apps-script/Codigo.gs */
 var MES=["ene","feb","mar","abr","may","jun","jul","ago","set","oct","nov","dic"];
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
 function enlace(t,h,fuera){var a=el("a","",t);a.href=h;if(fuera){a.target="_blank";a.rel="noopener noreferrer"}return a}
