@@ -700,16 +700,17 @@ function ultimaHora(A,L){var fin=ms(L.ts),mm=0,min=0;
  A.forEach(function(r){var t=ms(r.ts),s=interv(r);if(t<=fin&&t-s*3e4>fin-36e5&&n(r.rf)!=null){mm+=r.rf;min+=s}});
  return {mm:Math.round(mm*10)/10,completa:min>=55}}
 function mmTx(v){return v.toFixed(1).replace(".0","").replace(".",",")+" mm"}
-/* Las máximas y mínimas del día que manda la estación (dminrh, dmaxrh, dwgust…) no siempre se reinician a medianoche: a veces lo hacen horas
-   después (el 23/12/2026, a las 03:41) y hasta entonces traen valores de ayer; otras veces se reinician a mitad del día. Por eso un valor
-   solo cuenta para el día cuando cambia de una lectura a la siguiente (si sigue igual, puede ser el de ayer). */
+/* Los acumulados del día que manda la estación (drf, dminrh, dmaxrh, dwgust…) no siempre se reinician a medianoche: a veces lo hacen horas
+   después (el 23/12/2026, a las 03:41) y hasta entonces traen valores de ayer; otras veces se reinician a mitad del día. Por eso no se usan tal cual.
+   Lluvia por día: se suma lo que sube drf entre lecturas. Si baja, o sube menos que la lluvia del intervalo (rf), es que se reinició y vale entero. */
+function lluviaPorDia(A){var m={},p=null;A.forEach(function(r){var v=n(r.drf),d=r.ts.slice(0,10);if(v==null)return;
+  m[d]=(m[d]||0)+(p==null||v<p||v-p<(n(r.rf)||0)-.05?v:v-p);p=v});
+ for(var d in m)m[d]=Math.round(m[d]*10)/10;return m}
+/* Valores de un acumulado que son de verdad de ese día: solo cuando cambia de una lectura a la siguiente (si sigue igual, puede ser el de ayer). */
 function acumDia(A,d,k){return A.filter(function(r,i){var p=A[i-1];return r.ts.slice(0,10)==d&&n(r[k])!=null&&p&&n(p[k])!=null&&r[k]!=p[k]&&(p.ts.slice(0,10)==d||ms(r.ts)-ms(p.ts)<=45*6e4)}).map(function(r){return r[k]})}
-/* Lluvia del día (drf). La estación la reinicia a medianoche, pero a veces la primera lectura del día aún trae el total de ayer: se nota
-   porque es igual a la última de ayer más lo caído en el intervalo. Durante la primera hora se dice «desde medianoche», porque la última hora
+/* Lluvia del día (L.drf ya viene calculada en latest). Durante la primera hora se dice «desde medianoche», porque la última hora
    también incluye lluvia de ayer y puede ser mayor. */
-function lluviaDia(L,A){var d=n(L.drf);if(d==null)return null;
- var ay=A.filter(function(r){return r.ts.slice(0,10)<L.ts.slice(0,10)}).pop(),da=ay?n(ay.drf):null,prim=horaNum(L.ts)<1;
- return [mmTx(d),prim&&da>0&&Math.abs(da+(n(L.rf)||0)-d)<.05?"ayer":prim?"desde medianoche":"hoy"]}
+function lluviaDia(L){var d=n(L.drf);return d==null?null:[mmTx(d),horaNum(L.ts)<1?"desde medianoche":"hoy"]}
 function simular(L){var m=/^#lluvia-(leve|moderada|fuerte|muy-fuerte)$/.exec(location.hash);if(!m)return L;var o={};for(var k in L)o[k]=L[k];o.rf=SIMR[m[1]];o.si=30;o.drf=Math.max(n(L.drf)||0,o.rf*2);o.leaf=0;o.rh=Math.max(90,n(L.rh)||0);return o}
 function cielo(L,A){var S=simular(L),hora=S===L?ultimaHora(A,L):{mm:S.rf*2,completa:true};L=S;var h=horaNum(L.ts),f=h<5.5||h>=19?"noche":h<7.5?"alba":h<17?"dia":"tarde",sun=n(L.sun),rf=n(L.rf),
  cs=Math.max(0,1050*Math.sin(Math.PI*(h-6)/12.5)),ra=cs>120&&sun!=null?sun/cs:null,
@@ -717,7 +718,7 @@ function cielo(L,A){var S=simular(L),hora=S===L?ultimaHora(A,L):{mm:S.rf*2,compl
  lvl=llueve?nivelLluvia(hora.mm):0,
  txt=llueve?NIVEL[lvl]:f=="noche"?"Noche en el campo":ra==null?(f=="alba"?"Amanece":"Atardece"):ra>.68?"Soleado":ra>.38?"Parcialmente nublado":"Nublado",
  nub=llueve?.95:f=="noche"?.35:ra==null?.45:ra>.68?.12:ra>.38?.55:.95,ex=[],lluv=[],t=n(L.temp),rh=n(L.rh),w=n(L.was);
- if(llueve)lluv=[[mmTx(rf),"en "+interv(L)+" min"],hora.completa?[mmTx(hora.mm),"última hora"]:null,lluviaDia(L,A)].filter(Boolean);
+ if(llueve)lluv=[[mmTx(rf),"en "+interv(L)+" min"],hora.completa?[mmTx(hora.mm),"última hora"]:null,lluviaDia(L)].filter(Boolean);
  if(t!=null){if(t>=32)ex.push("calor intenso");else if(t>=28)ex.push("caluroso");else if(t<=18)ex.push("fresco");else ex.push("templado")}
  if(rh!=null){if(rh>=90)ex.push("aire muy húmedo");else if(rh<=40)ex.push("aire seco")}
  if(w!=null&&w>=20)ex.push("ventoso");else if(w!=null&&w<3)ex.push("sin viento");
@@ -883,10 +884,11 @@ function hoy(A,L){var td=A.filter(function(r){return r.ts.slice(0,10)==L.ts.slic
   card("#46d6a8","w","Viento","",av("was"),"km/h","Velocidad promedio",rw("Ráfaga máxima del día",fv("dwgust",L.dwgust,"km/h"))+rw("Dirección más frecuente",mode||"–","calculado"),v("was")),
   card("#ffc83d","s","Sol y lluvia","",sun.length?Math.max.apply(0,sun):"–","W/m²","Radiación máxima",rw("Lluvia del día",fmt("drf",L.drf))+rw("Horas con sol (aprox.)",hrs.toFixed(1)+" h","calculado"),sun)].join("")}
 function latest(){datos().then(function(A){var L=A[A.length-1],m=Math.round((Date.now()-5*36e5-Date.parse(L.ts+":00Z"))/6e4);
- // máximas y mínimas de hoy, sin lo que la estación arrastre de ayer. La temperatura sale solo de las lecturas: el sensor da sus extremos en grados enteros
+ // máximas, mínimas y lluvia de hoy, sin lo que la estación arrastre de ayer. La temperatura sale solo de las lecturas: el sensor da sus extremos en grados enteros
  L=Object.assign({},L);(function(){var d=L.ts.slice(0,10),td=A.filter(function(r){return r.ts.slice(0,10)==d}),ext=function(k){return td.map(function(r){return r[k]}).filter(function(x){return typeof x=="number"})};
   [["dmintemp","temp",Math.min],["dmaxtemp","temp",Math.max],["dminrh","rh",Math.min],["dmaxrh","rh",Math.max],["dwgust","wgust",Math.max]].forEach(function(q){
-   var v=ext(q[1]);if(q[1]!="temp")v=v.concat(acumDia(A,d,q[0]));L[q[0]]=v.length?q[2].apply(0,v):null})})();
+   var v=ext(q[1]);if(q[1]!="temp")v=v.concat(acumDia(A,d,q[0]));L[q[0]]=v.length?q[2].apply(0,v):null});
+  var ll=lluviaPorDia(A)[d];L.drf=ll==null?null:ll})();
  portada(L,A);
  mgData(L,A);$("lr").textContent="Datos de la estación del "+dm(L.ts).replace(" "," a las ")+".";hoy(A,L);
  $("estado").className=m>45?"live late":"live";
@@ -895,7 +897,8 @@ function latest(){datos().then(function(A){var L=A[A.length-1],m=Math.round((Dat
 var AV=null;
 function span(){var v=+per.value;if(!v||v>30)v=30;var b=AV?AV[1]:iso(new Date(Date.now()-5*36e5));return [iso(new Date(Date.parse(b)-(v-1)*864e5)),b]}
 function fillPer(A){AV=[A[0].ts.slice(0,10),A[A.length-1].ts.slice(0,10)]}
-function load(){datos().then(function(A){fillPer(A);var s=span();D=rellenar(A).filter(function(r){var d=r.ts.slice(0,10);return d>=s[0]&&d<=s[1]});if($("parametros").classList.contains("on"))draw();table()}).catch(function(){})}
+var LLU={};  // lluvia por día, calculada con todas las lecturas (el primer día del periodo necesita la última del anterior)
+function load(){datos().then(function(A){fillPer(A);LLU=lluviaPorDia(A);var s=span();D=rellenar(A).filter(function(r){var d=r.ts.slice(0,10);return d>=s[0]&&d<=s[1]});if($("parametros").classList.contains("on"))draw();table()}).catch(function(){})}
 function table(){var R=D.slice(-60).reverse(),HT={temp:"255,154,74",dmintemp:"90,180,255",dmaxtemp:"255,154,74",rh:"90,180,255",dp:"90,180,255",sun:"255,200,61",was:"70,214,168",wgust:"70,214,168",soilt:"217,160,102",vbatt:"143,216,168"},ex={},seen={};
  TK.forEach(function(x){var a=R.filter(function(r){return !r._e}).map(function(r){return r[x[1]]}).filter(function(v){return typeof v=="number"});if(a.length)ex[x[1]]=[Math.min.apply(0,a),Math.max.apply(0,a)]});
  $("th").innerHTML="<tr><th>Fecha y hora</th>"+TK.map(function(x){return "<th>"+x[0]+(x[2]?"<small>"+x[2]+"</small>":"")+"</th>"}).join("")+"</tr>";
@@ -967,7 +970,7 @@ function gEtc(t){csv("data/etc_diaria.csv").then(function(A){if(t!=tk)return;var
  chips(ids.map(function(id){return [sum[id][0],r1(sum[id][1])+" mm"]}));
  make({type:"line",data:{labels:fe.map(function(d){return dlab(d,lg)}),datasets:ds},options:opts(c,{plugins:{legend:{labels:{color:c.t}},tooltip:{callbacks:{title:function(x){return fe[x[0].dataIndex]},label:function(x){var r=x.dataset._r[x.dataIndex];return r?x.dataset.label+": "+r.etc_mm+" mm (Kc "+(+r.kc).toFixed(2)+", "+r.etapa.toLowerCase()+")":null}}}}})})
  }).catch(function(){if(t==tk)$("hint").textContent="No se pudieron cargar los datos diarios."})}
-function gRain(){var m={},c=ax();D.forEach(function(r){var d=r.ts.slice(0,10);m[d]=Math.max(m[d]||0,r.drf||0)});var k=Object.keys(m).sort(),v=k.map(function(d){return m[d]});
+function gRain(){var m={},c=ax();D.forEach(function(r){var d=r.ts.slice(0,10);m[d]=LLU[d]||0});var k=Object.keys(m).sort(),v=k.map(function(d){return m[d]});
  $("hint").textContent=Math.max.apply(0,v)>0?"Lluvia acumulada en cada día según el sensor de la estación.":"No se registró lluvia en este periodo.";chips([["Total del periodo",r1(v.reduce(function(a,b){return a+b},0))]]);
  make({type:"bar",data:{labels:k.map(function(d){return d.slice(8,10)+"/"+d.slice(5,7)}),datasets:[{label:"Lluvia por día",data:v,backgroundColor:"#5ab4ffbb",borderRadius:6}]},options:opts(c)})}
 var mb=$("mb"),mn=$("menu");
