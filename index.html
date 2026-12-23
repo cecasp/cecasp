@@ -394,21 +394,34 @@ form textarea{resize:vertical}
 #estacion{padding-bottom:80px}
 .cta.lt2{background:transparent;color:var(--ink);border-color:var(--line)}
 
-/* ===== Nosotros: cinco instituciones con su logo ===== */
-.insg{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;max-width:1160px;margin:0 auto}
-.soc{grid-column:span 2;background:var(--f9);border:1px solid var(--dl);border-radius:16px;padding:28px 26px;transition:background .3s,border-color .3s}
-.soc.w3{grid-column:span 3}.soc:hover{background:var(--f7);border-color:rgba(200,179,138,.4)}
-.lg{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:118px;height:76px;padding:9px 14px;border-radius:12px;background:var(--sand);margin-bottom:20px;overflow:hidden}
-.lg:has(img){background:#fff}.lg:has(img) b{display:none}
-.lg.dk:has(img){background:rgba(255,255,255,.04);border:1px solid var(--dl)}
-.lg b{font:600 1.1rem/1 Jost,sans-serif;letter-spacing:.06em;color:var(--f9)}
-.lg img{display:block;height:100%;width:auto;max-width:250px;object-fit:contain}
-.soc .role{display:block;font:600 .7rem/1.3 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}
-.soc h3{font:600 1.3rem/1.25 Jost,sans-serif;color:#fff;margin:8px 0 10px}
-.soc .alias{display:block;margin:-4px 0 10px;font-size:.8rem;color:var(--sand2)}
-.soc p{margin:0;font-size:.92rem;line-height:1.65;color:#c9d4cd}
-@media(max-width:960px){.insg{grid-template-columns:1fr 1fr}.soc,.soc.w3{grid-column:span 1}.soc:last-child{grid-column:1/-1}}
-@media(max-width:620px){.insg{grid-template-columns:1fr}.soc:last-child{grid-column:auto}}
+/* ===== Nosotros: cinco instituciones en paneles que se abren (adaptado de "Expanding Cards", 21st.dev) ===== */
+.ex{container-type:inline-size;max-width:1160px;margin:0 auto}
+.ex-r{--ab:calc(50cqw - 24px);display:flex;gap:12px;height:560px}
+.ex-p{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:22px;background:var(--f9);isolation:isolate;transition:flex-grow .8s cubic-bezier(.22,1,.36,1)}
+.ex-p.on{flex-grow:4}
+/* la foto y el texto miden siempre lo que el panel abierto: al abrirse se descubren, no se deforman */
+.ex-p>img{position:absolute;z-index:-2;top:0;left:50%;width:var(--ab);height:100%;max-width:none;object-fit:cover;object-position:var(--op,50% 50%);transform:translateX(-50%) scale(1.08);filter:saturate(.55) brightness(.62);transition:transform 1.2s cubic-bezier(.22,1,.36,1),filter .8s}
+.ex-p.on>img{transform:translateX(-50%);filter:none}
+.ex-p::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(9,20,14,.92),rgba(9,20,14,0) 55%)}
+.ex-b{position:absolute;inset:0;z-index:2;width:100%;padding:0;border:0;border-radius:inherit;background:none;cursor:pointer}
+.ex-b:focus-visible{outline:3px solid var(--sand);outline-offset:-5px}
+.ex-l{position:absolute;z-index:1;top:18px;left:18px;display:grid;place-items:center;width:calc(100% - 36px);max-width:var(--lw,112px);height:78px;padding:10px 12px;border-radius:14px;background:#fff}
+.ex-l img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+.ex-s{position:absolute;left:0;right:0;bottom:26px;text-align:center;font:600 1.35rem/1 Jost,sans-serif;letter-spacing:.06em;color:#fff;transition:opacity .35s .25s}
+.ex-s b{font-weight:600}.ex-s i{display:none}
+.ex-p.on .ex-s{opacity:0;transition-delay:0s}
+.ex-t{position:absolute;left:0;bottom:0;width:var(--ab);padding:110px 34px 32px;background:linear-gradient(0deg,rgba(9,20,14,.94),rgba(9,20,14,.8) calc(100% - 120px),rgba(9,20,14,0));opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+.ex-p.on .ex-t{opacity:1;visibility:visible;transform:none;transition:opacity .55s .3s,transform .7s cubic-bezier(.22,1,.36,1) .3s,visibility 0s}
+.ex-t .role{margin:0;line-height:1.35;letter-spacing:.14em}
+.ex-t h3{font:600 1.75rem/1.15 Jost,sans-serif;color:#fff;margin:9px 0 10px;text-wrap:balance}
+.ex-t small{display:block;margin:-3px 0 10px;font-size:.84rem;color:var(--sand2)}
+.dark .ex-t p{margin:0;font-size:.96rem;line-height:1.62;color:#dbe4de}
+/* tablet y celular: los paneles se apilan y se abren hacia abajo */
+@media(max-width:960px){.ex-r{--ab:100cqw;flex-direction:column;height:auto}.ex-p,.ex-p.on{flex:none}.ex-p{height:92px;transition:height .7s cubic-bezier(.22,1,.36,1)}.ex-p.on{height:430px}
+ .ex-l{top:14px;left:14px;width:112px;height:64px;padding:8px 10px}.ex-s{left:146px;right:20px;top:0;bottom:auto;height:92px;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;font-size:1.08rem;line-height:1.25;letter-spacing:0}
+ .ex-s b{display:none}.ex-s i{display:block;font-style:normal}.ex-s::after{content:"+";flex:none;font:300 1.7rem/1 Jost,sans-serif;color:var(--sand)}}
+@media(max-width:620px){.ex-p.on{height:510px}.ex-t{padding:100px 22px 24px}.ex-t h3{font-size:1.45rem}}
+@media(prefers-reduced-motion:reduce){.ex-p,.ex-p *{transition:none!important}}
 form select{width:100%;padding:12px 14px;border:1px solid #ddd5c5;border-radius:10px;background:var(--cream);font:inherit;font-size:.95rem;color:var(--ink)}
 
 /* pie */
@@ -549,10 +562,10 @@ body.fg-reveal #menu li:nth-child(1){transition-delay:.3s}body.fg-reveal #menu l
 .stg.in>*{opacity:1;transform:none;filter:none}
 .stg.in>*:hover{transition-delay:0s}
 /* tarjetas: luz que sigue al cursor + inclinación 3D */
-.ifc,.ln,.soc,.nw{position:relative;isolation:isolate}
-.ifc::after,.ln::after,.soc::after,.nw::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;transition:opacity .4s;
+.ifc,.ln,.nw{position:relative;isolation:isolate}
+.ifc::after,.ln::after,.nw::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;transition:opacity .4s;
  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,236,190,.16),transparent 45%)}
-.ifc:hover::after,.ln:hover::after,.soc:hover::after,.nw:hover::after{opacity:1}
+.ifc:hover::after,.ln:hover::after,.nw:hover::after{opacity:1}
 .tilt{transform-style:preserve-3d;will-change:transform}
 .stg.in>.tilt{transition:transform .25s ease-out,opacity .8s,filter .8s,box-shadow .35s}
 /* números de las tarjetas y de los iconos con pulso suave */
@@ -560,7 +573,6 @@ body.fg-reveal #menu li:nth-child(1){transition-delay:.3s}body.fg-reveal #menu l
 .ifc:hover .fn,.ln:hover .fn{animation:fnp 1.4s ease-out infinite}
 @keyframes fnp{to{box-shadow:0 0 0 10px rgba(200,179,138,0)}}
 .ifo>svg{transition:transform .8s cubic-bezier(.16,1,.3,1),stroke .4s}.ifc:hover .ifo>svg{transform:scale(1.12) rotate(-4deg);stroke:var(--sand)}
-.lg{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}.soc:hover .lg{transform:translateY(-4px) scale(1.04)}
 /* chips de investigación: aparecen uno por uno */
 .ln.chips li{opacity:0;transform:translateY(10px) scale(.9);transition:opacity .5s,transform .6s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s;transition-delay:calc(.5s + var(--c,0)*60ms)}
 .stg.in .ln.chips li{opacity:1;transform:none}
@@ -767,13 +779,13 @@ body.fg-reveal #menu li:nth-child(1){transition-delay:.3s}body.fg-reveal #menu l
 
 <section id="nosotros" class="dark"><div class="wrap rev">
 <div class="head"><span class="tag lt">¿Quiénes somos?</span><h2>Detrás del CECASP, <b>una alianza por el agro del norte</b></h2><p class="lead">El centro nació del proyecto <b>“Agricultura Sostenible y Resiliente al Cambio Climático – Piura”</b>, financiado por la Cooperación Italiana, ejecutado por la IILA y desarrollado junto con el Gobierno Regional de Piura y la Universidad Nacional de Piura.</p></div>
-<div class="insg">
-<article class="soc w2"><span class="lg"><b>UNP</b><img src="img/logos/unp.png" alt="Logo Universidad Nacional de Piura" loading="lazy" onerror="this.remove()"></span><span class="role">UNP | Sede y socio académico</span><h3>Universidad Nacional de Piura</h3><p>Alberga el CECASP en su campus universitario de Castilla, promoviendo la investigación aplicada, la innovación y la formación de nuevos perfiles profesionales vinculados al desarrollo agrícola sostenible.</p></article>
-<article class="soc w2"><span class="lg"><b>FA</b><img src="img/logos/facultad-agronomia.png" alt="Logo Facultad de Agronomía" loading="lazy" onerror="this.remove()"></span><span class="role">FA | Formación e investigación</span><h3>Facultad de Agronomía</h3><p>Integra las actividades experimentales del CECASP con la enseñanza universitaria, impulsando la formación teórico-práctica, el desarrollo de tesis, las prácticas preprofesionales y la generación de conocimiento científico.</p></article>
-<article class="soc w2"><span class="lg"><b>GORE</b><img src="img/logos/gore-piura.png" alt="Logo Gobierno Regional de Piura" loading="lazy" onerror="this.remove()"></span><span class="role">GORE | Contraparte regional</span><h3>Gobierno Regional de Piura</h3><p>Articula las actividades del proyecto con las necesidades del sector agrícola regional, promoviendo la transferencia tecnológica, el fortalecimiento de capacidades y la mejora de las condiciones de vida de los agricultores y sus familias.</p></article>
-<article class="soc w3"><span class="lg"><b>IILA</b><img src="img/logos/iila.png" alt="Logo Organización Internacional Ítalo-Latinoamericana" loading="lazy" onerror="this.remove()"></span><span class="role">IILA | Ejecución y coordinación</span><h3>Organización Internacional Ítalo-Latinoamericana</h3><p>Ejecuta y coordina el proyecto, promoviendo la cooperación entre Italia y Perú mediante el intercambio de conocimientos, la asistencia técnica especializada y la transferencia de tecnologías agrícolas sostenibles.</p></article>
-<article class="soc w3"><span class="lg"><b>AICS</b><img src="img/logos/aics.png" alt="Logo Agencia Italiana de Cooperación para el Desarrollo" loading="lazy" onerror="this.remove()"></span><span class="role">AICS | Financiamiento</span><h3>Agencia Italiana de Cooperación para el Desarrollo</h3><small class="alias">Cooperación Italiana – AICS</small><p>Financia el proyecto a través de la Cooperación Italiana, haciendo posible la implementación de infraestructuras, la incorporación de tecnologías y el fortalecimiento de capacidades para el desarrollo agrícola sostenible de la región.</p></article>
-</div>
+<div class="ex"><div class="ex-r">
+<article class="ex-p on" style="--op:50% 50%"><img src="img/infra/campos-3.jpg" alt="" loading="lazy"><span class="ex-l"><img src="img/logos/unp.png" alt="Logo Universidad Nacional de Piura" loading="lazy"></span><span class="ex-s" aria-hidden="true"><b>UNP</b><i>Universidad Nacional de Piura</i></span><div class="ex-t" id="ex1"><span class="role">UNP | Sede y socio académico</span><h3>Universidad Nacional de Piura</h3><p>Alberga el CECASP en su campus universitario de Castilla, promoviendo la investigación aplicada, la innovación y la formación de nuevos perfiles profesionales vinculados al desarrollo agrícola sostenible.</p></div><button class="ex-b" type="button" aria-expanded="true" aria-controls="ex1" aria-label="Universidad Nacional de Piura"></button></article>
+<article class="ex-p" style="--op:50% 50%"><img src="img/infra/siembra-3.jpg" alt="" loading="lazy"><span class="ex-l"><img src="img/logos/facultad-agronomia.png" alt="Logo Facultad de Agronomía" loading="lazy"></span><span class="ex-s" aria-hidden="true"><b>FA</b><i>Facultad de Agronomía</i></span><div class="ex-t" id="ex2"><span class="role">FA | Formación e investigación</span><h3>Facultad de Agronomía</h3><p>Integra las actividades experimentales del CECASP con la enseñanza universitaria, impulsando la formación teórico-práctica, el desarrollo de tesis, las prácticas preprofesionales y la generación de conocimiento científico.</p></div><button class="ex-b" type="button" aria-expanded="false" aria-controls="ex2" aria-label="Facultad de Agronomía"></button></article>
+<article class="ex-p" style="--op:60% 50%"><img src="img/infra/maquinaria-2.jpg" alt="" loading="lazy"><span class="ex-l"><img src="img/logos/gore-piura.png" alt="Logo Gobierno Regional de Piura" loading="lazy"></span><span class="ex-s" aria-hidden="true"><b>GORE</b><i>Gobierno Regional de Piura</i></span><div class="ex-t" id="ex3"><span class="role">GORE | Contraparte regional</span><h3>Gobierno Regional de Piura</h3><p>Articula las actividades del proyecto con las necesidades del sector agrícola regional, promoviendo la transferencia tecnológica, el fortalecimiento de capacidades y la mejora de las condiciones de vida de los agricultores y sus familias.</p></div><button class="ex-b" type="button" aria-expanded="false" aria-controls="ex3" aria-label="Gobierno Regional de Piura"></button></article>
+<article class="ex-p" style="--op:18% 30%;--lw:160px"><img src="img/hacer_tesis.jpg" alt="" loading="lazy"><span class="ex-l"><img src="img/logos/iila.png" alt="Logo Organización Internacional Ítalo-Latinoamericana" loading="lazy"></span><span class="ex-s" aria-hidden="true"><b>IILA</b><i>Organización Internacional Ítalo-Latinoamericana</i></span><div class="ex-t" id="ex4"><span class="role">IILA | Ejecución y coordinación</span><h3>Organización Internacional Ítalo-Latinoamericana</h3><p>Ejecuta y coordina el proyecto, promoviendo la cooperación entre Italia y Perú mediante el intercambio de conocimientos, la asistencia técnica especializada y la transferencia de tecnologías agrícolas sostenibles.</p></div><button class="ex-b" type="button" aria-expanded="false" aria-controls="ex4" aria-label="Organización Internacional Ítalo-Latinoamericana"></button></article>
+<article class="ex-p" style="--op:40% 50%;--lw:190px"><img src="img/infra/reservorio-1.jpg" alt="" loading="lazy"><span class="ex-l"><img src="img/logos/aics.png" alt="Logo Agencia Italiana de Cooperación para el Desarrollo" loading="lazy"></span><span class="ex-s" aria-hidden="true"><b>AICS</b><i>Agencia Italiana de Cooperación para el Desarrollo</i></span><div class="ex-t" id="ex5"><span class="role">AICS | Financiamiento</span><h3>Agencia Italiana de Cooperación para el Desarrollo</h3><small>Cooperación Italiana – AICS</small><p>Financia el proyecto a través de la Cooperación Italiana, haciendo posible la implementación de infraestructuras, la incorporación de tecnologías y el fortalecimiento de capacidades para el desarrollo agrícola sostenible de la región.</p></div><button class="ex-b" type="button" aria-expanded="false" aria-controls="ex5" aria-label="Agencia Italiana de Cooperación para el Desarrollo"></button></article>
+</div></div>
 <div class="nums"><div><b>4</b><span>Invernaderos especializados</span></div><div><b>11</b><span>Empresas italianas del sector en la inauguración</span></div><div><b>2024</b><span>Desde octubre, registro continuo del clima</span></div></div>
 </div></section>
 
@@ -1061,6 +1073,24 @@ requestAnimationFrame(function loop(now){const dt=Math.min(.05,(now-last)/1e3);l
  boxes.forEach(draw);var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(function(){boxes.forEach(draw)},400)})})();
 </script>
 <script>
+/* ===== Nosotros: paneles que se abren. Con mouse, al pasar; en celular, al tocar ===== */
+(function(){var ps=[].slice.call(document.querySelectorAll(".ex-p")),apilado=matchMedia("(max-width:960px)"),espera;
+ function poner(p,si){p.classList.toggle("on",si);p.querySelector(".ex-b").setAttribute("aria-expanded",si)}
+ function abrir(p){ps.forEach(function(q){poner(q,q==p)})}
+ ps.forEach(function(p){var b=p.querySelector(".ex-b");
+  p.addEventListener("pointerenter",function(e){if(e.pointerType!="mouse"||apilado.matches)return;clearTimeout(espera);espera=setTimeout(abrir,90,p)});
+  p.addEventListener("pointerleave",function(){clearTimeout(espera)});
+  b.addEventListener("click",function(){if(apilado.matches)poner(p,!p.classList.contains("on"));else abrir(p)});
+  b.addEventListener("focus",function(){if(!apilado.matches&&b.matches(":focus-visible"))abrir(p)})});
+ /* al volver a la fila solo puede quedar uno abierto */
+ apilado.addEventListener("change",function(){if(!apilado.matches)abrir(ps.filter(function(p){return p.classList.contains("on")})[0]||ps[0])});
+ /* entrada: los cinco llegan iguales y luego se abre el primero */
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ poner(ps[0],false);
+ new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();
+  setTimeout(function(){if(!ps.some(function(p){return p.classList.contains("on")}))poner(ps[0],true)},900)},{threshold:.25}).observe(ps[0].parentNode)})();
+</script>
+<script>
 /* ===== MOTION PRO: revelado de títulos por palabras, cascadas, contadores, luz en tarjetas, paralaje, menú activo ===== */
 (function(){var RM=matchMedia("(prefers-reduced-motion: reduce)").matches,$$=function(q,r){return [].slice.call((r||document).querySelectorAll(q))};
  /* 1. títulos: cada palabra en su propia máscara */
@@ -1072,7 +1102,7 @@ requestAnimationFrame(function loop(now){const dt=Math.min(.05,(now-last)/1e3);l
   walk(h);h.setAttribute("aria-label",h.textContent.replace(/\s+/g," ").trim())}
  var T=$$(".head h2,.t2,.band h2");
  /* 2. grupos en cascada */
- var G=$$(".hs-tx,.hs-ph,.hs-pl,.igrid,.lns,.mvv,.insg,.nums,.how");
+ var G=$$(".hs-tx,.hs-ph,.hs-pl,.igrid,.lns,.mvv,.ex-r,.nums,.how");
  if(RM){return}
  T.forEach(split);
  G.forEach(function(g){g.classList.remove("rev");g.classList.add("stg");[].forEach.call(g.children,function(c,i){c.style.setProperty("--i",i)})});
@@ -1084,12 +1114,12 @@ requestAnimationFrame(function loop(now){const dt=Math.min(.05,(now-last)/1e3);l
  var ig=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");ig.unobserve(e.target)}})},{rootMargin:"0px 0px -12% 0px"});
  G.forEach(function(x){ig.observe(x)});
  /* 3. luz que sigue al cursor e inclinación 3D */
- function bindCard(c){if(c.dataset.mv)return;c.dataset.mv=1;var tilt=c.matches(".ifc,.ln,.soc");if(tilt)c.classList.add("tilt");
+ function bindCard(c){if(c.dataset.mv)return;c.dataset.mv=1;var tilt=c.matches(".ifc,.ln");if(tilt)c.classList.add("tilt");
   c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
    c.style.setProperty("--mx",(x*100)+"%");c.style.setProperty("--my",(y*100)+"%");
    if(tilt&&e.pointerType=="mouse")c.style.transform="perspective(900px) rotateX("+((.5-y)*6).toFixed(2)+"deg) rotateY("+((x-.5)*7).toFixed(2)+"deg) translateY(-6px)"});
   c.addEventListener("pointerleave",function(){c.style.transform=""})}
- $$(".ifc,.ln,.soc,.nw").forEach(bindCard);
+ $$(".ifc,.ln,.nw").forEach(bindCard);
  /* 4. contadores de los indicadores */
  function fmt(v){return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")}
  function count(b,delay){var m=/^(\+?)([\d.]+)$/.exec(b.textContent.trim());if(!m)return;var pre=m[1],to=+m[2].replace(/\./g,""),t0=null,D=1800;if(!pre&&to>1900&&to<2100)return;b.textContent=pre+"0";
