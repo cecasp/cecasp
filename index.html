@@ -1015,7 +1015,10 @@ requestAnimationFrame(function loop(now){const dt=Math.min(.05,(now-last)/1e3);l
  $$(".ln.chips li").forEach(function(l,i){l.style.setProperty("--c",i)});
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;
    if(t.matches(".head h2,.t2,.band h2"))t.classList.add("tin");else t.classList.add("in");io.unobserve(t)})},{threshold:.15,rootMargin:"0px 0px -6% 0px"});
- T.concat(G).forEach(function(x){io.observe(x)});
+ T.forEach(function(x){io.observe(x)});
+ /* los grupos de fichas pueden ser más altos que el celular: entran al asomar, sin esperar un porcentaje */
+ var ig=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");ig.unobserve(e.target)}})},{rootMargin:"0px 0px -12% 0px"});
+ G.forEach(function(x){ig.observe(x)});
  /* 3. luz que sigue al cursor e inclinación 3D */
  function bindCard(c){if(c.dataset.mv)return;c.dataset.mv=1;var tilt=c.matches(".ifc,.ln,.soc");if(tilt)c.classList.add("tilt");
   c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
