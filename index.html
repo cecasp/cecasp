@@ -302,9 +302,25 @@ form textarea{resize:vertical}
 @media(max-width:600px){.hs-leaf{opacity:.11}.hs-ph{aspect-ratio:1/1}.hs-ph figure{border-radius:20px}.hs-ph .p1{inset:0 0 33% 0;border-radius:88px 24px 24px 24px}.hs-ph .p2{width:44%;height:40%}.hs-ph .p3{right:0;width:48%;height:36%}.hs-ph .p2,.hs-ph .p3{outline-width:5px}
  .hs-eb{letter-spacing:.1em}.hs-pl{grid-template-columns:1fr;margin-top:44px;padding:10px;border-radius:32px}.hs-pi{padding:16px 14px}.hs-pl li+li::before,.hs-pl li:nth-child(3)::before{display:block;left:84px;right:16px;top:0;bottom:auto;width:auto;height:1px}}
 @media(prefers-reduced-motion:reduce){.hs *{transition:none!important}}
+/* instituciones del proyecto ("Logo Cloud", 21st.dev) */
+.hs-lg{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:30px;padding-top:26px;border-top:1px solid #d9e4d3}
+.hs-lg img{display:block;width:auto;height:46px;transition:transform .5s cubic-bezier(.16,1,.3,1)}.hs-lg img.l{height:27px}
+@media(hover:hover){.hs-lg a:hover img{transform:translateY(-3px)}}
+/* las fotos chicas salen de detrás de la grande al bajar ("Hero Gallery Scroll Animation", 21st.dev). --sp va de 0 a 1 */
+.hs-ph{--sp:1;--q:calc(1 - var(--sp))}
+.hs-ph .p1{scale:calc(1 - var(--q)*.07)}
+.hs-ph .p2{translate:calc(var(--q)*58%) calc(var(--q)*-62%);scale:calc(1 - var(--q)*.22);rotate:calc(var(--q)*-7deg)}
+.hs-ph .p3{translate:calc(var(--q)*-34%) calc(var(--q)*-78%);scale:calc(1 - var(--q)*.22);rotate:calc(var(--q)*7deg)}
+/* borde que se ilumina cerca del cursor ("Glowing Effect", 21st.dev) */
+.glw::after{content:"";position:absolute;inset:-1px;z-index:2;padding:2px;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s;
+ background:radial-gradient(240px circle at var(--gx) var(--gy),#23833a,#e3b23c 45%,transparent);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.glw.on::after{opacity:1}
+/* la frase del compromiso se enciende palabra por palabra ("Scroll word reveal", 21st.dev) */
+.mv-c p span{opacity:.35;transition:opacity .45s}.mv-c p span.on{opacity:1}
 /* misión, visión y compromiso: foto con la frase + un solo panel */
 .mvv{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;margin-top:72px}
-.mv-p{grid-area:1/2;padding:16px 48px;background:#fff;border-radius:40px;box-shadow:0 30px 60px -36px rgba(15,48,29,.4),0 0 0 1px rgba(35,131,58,.09)}
+.mv-p{position:relative;grid-area:1/2;padding:16px 48px;background:#fff;border-radius:40px;box-shadow:0 30px 60px -36px rgba(15,48,29,.4),0 0 0 1px rgba(35,131,58,.09)}
 .mv-p article{padding:34px 0}
 .mv-h{display:flex;align-items:center;gap:16px;margin-bottom:16px}
 .mv-h h3{font:700 clamp(1.7rem,2.4vw,2.1rem)/1.1 Jost,sans-serif;letter-spacing:-.02em;color:#143524}
@@ -668,7 +684,8 @@ body.fg-reveal #menu li:nth-child(1){transition-delay:.3s}body.fg-reveal #menu l
 <div class="hs-tx"><span class="hs-eb"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M3 21C1.5 10 8 2.5 21.5 2.5 21.5 15 14 22 3 21z"/><path d="M4.5 19.5 15 9"/></svg>El CECASP · Nuestra historia</span>
 <h2 class="t2">Investigación, formación e innovación al servicio del <b>agro de Piura<svg class="hs-su" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 11C70 1 130 1 200 9s130 8 197-3"/><path pathLength="1" d="M40 22c60-9 110-8 170-1s110 6 150-2"/></svg></b></h2>
 <p>El Centro de Experimentación y Capacitación en Agricultura Sostenible y de Precisión (CECASP) nace en el marco del proyecto <b>«Agricultura Sostenible y Resiliente al Cambio Climático – Piura»</b>, financiado por la Cooperación Italiana y ejecutado por la IILA, en colaboración con el Gobierno Regional de Piura y la Universidad Nacional de Piura, con el apoyo científico y técnico de la Universidad de Bolonia.</p>
-<p>Ubicado en la Facultad de Agronomía de la UNP, el Centro integra investigación aplicada, formación académica y transferencia tecnológica para dar respuesta a los desafíos del sector agrícola y contribuir al desarrollo sostenible de la región.</p></div>
+<p>Ubicado en la Facultad de Agronomía de la UNP, el Centro integra investigación aplicada, formación académica y transferencia tecnológica para dar respuesta a los desafíos del sector agrícola y contribuir al desarrollo sostenible de la región.</p>
+<div class="hs-lg"><a href="#nosotros"><img src="img/logos/unp.png" width="218" height="220" alt="Universidad Nacional de Piura" loading="lazy"></a><a href="#nosotros"><img src="img/logos/facultad-agronomia.png" width="246" height="240" alt="Facultad de Agronomía de la UNP" loading="lazy"></a><a href="#nosotros"><img src="img/logos/gore-piura.png" width="320" height="240" alt="Gobierno Regional de Piura" loading="lazy"></a><a href="#nosotros"><img src="img/logos/iila.png" width="486" height="240" alt="IILA" loading="lazy"></a><a href="#nosotros"><img class="l" src="img/logos/aics.png" width="499" height="90" alt="Agencia Italiana de Cooperación para el Desarrollo" loading="lazy"></a></div></div>
 <div class="hs-ph">
 <figure class="p1"><img src="img/cecasp_panoramica.jpg" width="1800" height="745" alt="Vista general de los invernaderos y las áreas de cultivo del CECASP" loading="lazy"></figure>
 <figure class="p2"><img src="img/galeria_tomate.jpg" width="1000" height="751" alt="Cultivo de tomate dentro del invernadero" loading="lazy"></figure>
@@ -1094,10 +1111,21 @@ requestAnimationFrame(function loop(now){const dt=Math.min(.05,(now-last)/1e3);l
     box.classList.add("go");bs.forEach(function(b,i){b.style.setProperty("--d",(i*.12)+"s");count(b,i*120)})})()},{threshold:.3});o.observe(box)}
  var st=document.querySelector(".stats");if(st)counters(st,"b");var nm=document.querySelector(".nums");if(nm)counters(nm,"b");
  /* 5. paralaje de fotos y sección activa del menú */
- var ph=$$(".hs-ph img,.mv-c img"),links=$$("#menu a"),secs=links.map(function(a){return document.querySelector(a.getAttribute("href"))}),tk=false;
+ var ph=$$(".hs-ph img,.mv-c img"),fotos=document.querySelector(".hs-ph"),frase=document.querySelector(".mv-c p"),pal=palabras(frase),links=$$("#menu a"),secs=links.map(function(a){return document.querySelector(a.getAttribute("href"))}),tk=false;
+ function palabras(p){return p.textContent.split(" ").map(function(t,i){if(!i)p.textContent="";else p.append(" ");var w=document.createElement("span");w.textContent=t;p.append(w);return w})}
+ /* avance de 0 a 1 mientras el borde superior de un elemento sube de la altura a hasta b de la pantalla */
+ function avance(el,a,b){return Math.max(0,Math.min(1,(a-el.getBoundingClientRect().top/innerHeight)/(a-b)))}
  function frame(){tk=false;
+  fotos.style.setProperty("--sp",avance(fotos,.85,.3).toFixed(3));
+  var n=avance(frase,1,.72)*pal.length;pal.forEach(function(w,i){w.classList.toggle("on",i<n)});
   ph.forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var c=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.setProperty("--py",(c*-28).toFixed(1)+"px")});
   var cur=0;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=i});links.forEach(function(a,i){a.classList.toggle("act",i==cur)})}
+ /* 6. borde luminoso de los paneles blancos: se enciende a menos de 60 px del cursor */
+ var glw=$$(".hs-pl,.mv-p");glw.forEach(function(g){g.classList.add("glw")});
+ document.getElementById("cecasp").addEventListener("pointermove",function(e){if(e.pointerType!="mouse")return;
+  glw.forEach(function(g){var r=g.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+   g.style.setProperty("--gx",x+"px");g.style.setProperty("--gy",y+"px");g.classList.toggle("on",x>-60&&y>-60&&x<r.width+60&&y<r.height+60)})});
+ document.getElementById("cecasp").addEventListener("pointerleave",function(){glw.forEach(function(g){g.classList.remove("on")})});
  addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(frame)}},{passive:true});addEventListener("resize",frame);frame();
 })();
 </script>
