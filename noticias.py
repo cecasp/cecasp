@@ -2,16 +2,20 @@
 
 Si la hoja no se puede leer o le faltan columnas, no toca nada: la web conserva las últimas noticias guardadas.
 Si la hoja está vacía, guarda una lista vacía y la web muestra solo el recuadro de Facebook."""
-import csv, datetime as dt, io, json, os, re, sys, time, unicodedata
+import base64, datetime as dt, io, json, os, re, sys, time, unicodedata
 import requests
 from PIL import Image, ImageOps
 
-HOJA = os.getenv("HOJA_NOTICIAS", "1TVYNswCbOV0RSoSBT24I7Semt3H35u1jpZ1bEh0rQrg")   # hoja «Noticias web CECASP»
-GID = os.getenv("GID_NOTICIAS", "0")                                               # pestaña «Noticias»
-URL = f"https://docs.google.com/spreadsheets/d/{HOJA}/export?format=csv&gid={GID}"
+try:   # fotos HEIC de iPhone, si Drive no las pudo convertir
+    from pillow_heif import register_heif_opener
+    register_heif_opener()
+except ImportError:
+    pass
+
+API = os.getenv("API_NOTICIAS", "https://script.google.com/macros/s/AKfycbyRFn3TsOS9m9U4CeNESvnAQyCGTpRdkZQVfUfuxCOpmX88ntduXyJPkD-xHH-uQoukjg/exec")   # programa de la hoja: apps-script/Codigo.gs
 SALIDA, FOTOS = "data/noticias.json", "data/noticias"
 COLUMNAS = ["fecha", "titulo", "texto", "foto", "facebook", "publicar"]
-ANCHO, MAX_BYTES = 1400, 30_000_000
+ANCHO = 1400
 
 class HojaIlegible(Exception):
     pass
@@ -23,16 +27,16 @@ def simple(t):
     """Minúsculas y sin tildes, para comparar nombres de columnas y armar identificadores."""
     return "".join(c for c in unicodedata.normalize("NFD", t.strip().lower()) if unicodedata.category(c) != "Mn")
 
-def pedir(url):
+def pedir_json(params=None):
     for intento in range(3):
         try:
-            r = requests.get(url, timeout=(10, 40))
+            r = requests.get(API, params=params, timeout=(10, 60))
             r.raise_for_status()
-            return r
-        except requests.RequestException as e:
+            return r.json()
+        except (requests.RequestException, ValueError) as e:   # ValueError: Google devolvió una página en vez de datos
             error = e
             time.sleep(3 * (intento + 1))
-    raise error
+    raise HojaIlegible(f"{type(error).__name__}: {error}")
 
 def leer_fecha(t):
     t = t.strip()
@@ -47,9 +51,8 @@ def id_drive(t):
     m = re.search(r"(?:/d/|[?&]id=)([\w-]{20,})", t)
     return m.group(1) if m else None
 
-def leer_hoja(texto):
-    """Convierte el CSV de la hoja en la lista de noticias marcadas para publicar, de la más reciente a la más antigua."""
-    filas = list(csv.reader(io.StringIO(texto)))
+def leer_hoja(filas):
+    """Convierte las filas de la hoja (con su encabezado) en la lista de noticias marcadas para publicar, de la más reciente a la más antigua."""
     cab = [simple(c) for c in filas[0]] if filas else []
     faltan = [c for c in COLUMNAS if c not in cab]
     if faltan:
@@ -81,29 +84,27 @@ def guardar_foto(ident):
     ruta = f"{FOTOS}/{ident}.jpg"
     if os.path.exists(ruta):
         return ruta
-    # la miniatura de Drive ya viene en JPG aunque el original sea HEIC (iPhone); si falla, se baja el original
-    for url in (f"https://drive.google.com/thumbnail?id={ident}&sz=w1600", f"https://drive.google.com/uc?export=download&id={ident}"):
-        try:
-            r = pedir(url)
-            if len(r.content) > MAX_BYTES:
-                raise ValueError("el archivo es demasiado grande")
-            im = ImageOps.exif_transpose(Image.open(io.BytesIO(r.content))).convert("RGB")
-            im.thumbnail((ANCHO, ANCHO))
-            os.makedirs(FOTOS, exist_ok=True)
-            im.save(ruta, quality=82, optimize=True, progressive=True)
-            return ruta
-        except Exception as e:
-            print(f"Foto {ident}: {type(e).__name__}: {e}")
-    aviso(f"No se pudo copiar la foto {ident}: revisa que esté en la carpeta compartida. Se publica sin foto.")
+    try:
+        r = pedir_json({"foto": ident})
+        if "datos" not in r:
+            raise ValueError(r.get("error", "sin datos"))
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(base64.b64decode(r["datos"])))).convert("RGB")
+        im.thumbnail((ANCHO, ANCHO))
+        os.makedirs(FOTOS, exist_ok=True)
+        im.save(ruta, quality=82, optimize=True, progressive=True)
+        return ruta
+    except Exception as e:
+        print(f"Foto {ident}: {type(e).__name__}: {e}")
+    aviso(f"No se pudo copiar la foto {ident}: revisa que esté en la carpeta «Noticias web CECASP». Se publica sin foto.")
     return None
 
 def main():
     try:
-        r = pedir(URL)
-        if "text/csv" not in r.headers.get("Content-Type", ""):
-            raise HojaIlegible("Google no devolvió la hoja (¿dejó de estar compartida con el enlace?)")
-        noticias = leer_hoja(r.content.decode("utf-8-sig"))
-    except (requests.RequestException, HojaIlegible) as e:
+        r = pedir_json()
+        if "filas" not in r:
+            raise HojaIlegible(r.get("error", "respuesta inesperada"))
+        noticias = leer_hoja(r["filas"])
+    except HojaIlegible as e:
         print(f"::error::No se pudo leer la hoja: {e}. La web conserva las noticias que ya tenía.")
         return 1
     for n in noticias:

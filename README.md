@@ -119,9 +119,9 @@ rellenar.py           Recupera historial antiguo
 
 Las noticias se escriben en la hoja de Google **«Noticias web CECASP»**, en el Drive del CECASP. No hace falta tocar el código. La pestaña «Cómo usar» de la hoja explica los pasos.
 
-- `noticias.py` lee la hoja, guarda `data/noticias.json` y copia las fotos de Drive a `data/noticias/`. Lo ejecuta `.github/workflows/noticias.yml` después de cada lectura de la estación.
+- `noticias.py` pide las noticias al programa de la hoja, guarda `data/noticias.json` y copia las fotos a `data/noticias/`. Lo ejecuta `.github/workflows/noticias.yml` después de cada lectura de la estación.
 - `noticias.js` y `noticias.css` muestran las noticias en las dos páginas. Primero pintan la copia guardada y enseguida leen la hoja directamente, así que un cambio se ve al recargar la web. Las reglas de lectura están en `noticias.js` y en `noticias.py`: si se cambia una, hay que cambiar la otra.
 - **Sin noticias publicadas**, las dos páginas muestran solo el recuadro de Facebook. **Con 1 o 2**, la portada las muestra junto al recuadro. **Con 3 o más**, muestra las tres más recientes.
 - **Si Google no responde o la hoja no se puede leer**, la web usa las últimas noticias guardadas y la tarea de GitHub Actions queda marcada con error.
-- La hoja y la carpeta de fotos deben estar compartidas como «Cualquier usuario que tenga el vínculo: Lector».
+- **La hoja y la carpeta son privadas**: solo las abre quien tenga permiso. `apps-script/Codigo.gs`, instalado dentro de la hoja, entrega a la web únicamente las filas marcadas «Publicar» y sus fotos. Si se cambia ese archivo, hay que copiarlo en la hoja (Extensiones > Apps Script) y publicar una versión nueva de la misma implementación, para que la dirección no cambie.
 - Los nombres de las columnas (Fecha, Título, Texto, Foto, Facebook, Publicar) no deben cambiar.
