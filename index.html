@@ -302,14 +302,28 @@ form textarea{resize:vertical}
 @media(max-width:600px){.hs-leaf{opacity:.11}.hs-ph{aspect-ratio:1/1}.hs-ph figure{border-radius:20px}.hs-ph .p1{inset:0 0 33% 0;border-radius:88px 24px 24px 24px}.hs-ph .p2{width:44%;height:40%}.hs-ph .p3{right:0;width:48%;height:36%}.hs-ph .p2,.hs-ph .p3{outline-width:5px}
  .hs-eb{letter-spacing:.1em}.hs-pl{grid-template-columns:1fr;margin-top:44px;padding:10px;border-radius:32px}.hs-pi{padding:16px 14px}.hs-pl li+li::before,.hs-pl li:nth-child(3)::before{display:block;left:84px;right:16px;top:0;bottom:auto;width:auto;height:1px}}
 @media(prefers-reduced-motion:reduce){.hs *{transition:none!important}}
-.mvv{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px}
-.mvv article{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:30px 28px}
-.mvv h3{font:600 1.35rem/1.2 Jost,sans-serif;margin:16px 0 10px;color:var(--ink)}
-.mvv p{margin:0;font-size:.93rem;line-height:1.7;color:#3f4c44}
-.mi{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--f8)}
-.mi svg{width:24px;height:24px;fill:none;stroke:var(--sand);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.mvv .hi{background:var(--f8);border-color:var(--f8)}.mvv .hi h3{color:#fff}.mvv .hi p{color:#c9d4cd;font:400 1.08rem/1.7 Jost,sans-serif}.mvv .hi .mi{background:var(--sand)}.mvv .hi .mi svg{stroke:var(--f9)}
-@media(max-width:960px){.mvv{grid-template-columns:1fr}}
+/* misión, visión y compromiso: foto con la frase + un solo panel */
+.mvv{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;margin-top:72px}
+.mv-p{grid-area:1/2;padding:16px 48px;background:#fff;border-radius:40px;box-shadow:0 30px 60px -36px rgba(15,48,29,.4),0 0 0 1px rgba(35,131,58,.09)}
+.mv-p article{padding:34px 0}
+.mv-h{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.mv-h h3{font:700 clamp(1.7rem,2.4vw,2.1rem)/1.1 Jost,sans-serif;letter-spacing:-.02em;color:#143524}
+.mi{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#e6f2e4;color:#23833a;transition:background .35s,color .35s}
+.mi svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mv-p p{margin:0;font-size:1rem;line-height:1.72;color:#3a493f}.mv-p p b{font-weight:600;color:#143524}
+.mv-s{display:block;width:100%;height:14px;overflow:visible;fill:none;stroke:#23833a;stroke-width:2;stroke-linecap:round;opacity:.45}
+.mv-c{grid-area:1/1;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:540px;padding:44px 40px;border-radius:150px 30px 30px 30px;background:#143524;box-shadow:0 30px 60px -28px rgba(15,48,29,.55)}
+.mv-c img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%;transform:translateY(var(--py,0px)) scale(1.14);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.mv-c:hover img{transform:translateY(var(--py,0px)) scale(1.19)}
+.mv-c::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,rgba(11,38,23,.95) 0,rgba(11,38,23,.84) 34%,rgba(11,38,23,.5) 47%,rgba(11,38,23,.12) 60%,rgba(11,38,23,0) 72%)}
+.mv-c h3{font:600 1.3rem/1.3 Jost,sans-serif;letter-spacing:.01em;color:#f0cf78;margin-bottom:12px}
+.mv-c p{margin:0;font:500 clamp(1.3rem,1.9vw,1.62rem)/1.36 Jost,sans-serif;letter-spacing:-.01em;color:#fff;text-wrap:pretty}
+/* el surco se dibuja de izquierda a derecha */
+.stg .mv-s{clip-path:inset(-4px 100% -4px 0);transition:clip-path 1.6s cubic-bezier(.16,1,.3,1) .5s}.stg.in .mv-s{clip-path:inset(-4px 0 -4px 0)}
+@media(hover:hover){.mv-p article:hover .mi{background:#23833a;color:#fff}}
+@media(max-width:960px){.mvv{grid-template-columns:minmax(0,1fr)}.mv-p,.mv-c{grid-area:auto}.mv-c{min-height:460px}}
+@media(max-width:600px){.mvv{margin-top:44px}.mv-p{padding:8px 24px;border-radius:32px}.mv-p article{padding:26px 0}.mv-c{min-height:560px;padding:30px 26px;border-radius:88px 24px 24px 24px}}
+@media(prefers-reduced-motion:reduce){.mvv *{transition:none!important}}
 
 /* ===== Infraestructura: una ficha por instalación ===== */
 #infraestructura{background:var(--cream)}
@@ -530,10 +544,10 @@ body.fg-reveal #menu li:nth-child(1){transition-delay:.3s}body.fg-reveal #menu l
 .stg.in>*{opacity:1;transform:none;filter:none}
 .stg.in>*:hover{transition-delay:0s}
 /* tarjetas: luz que sigue al cursor + inclinación 3D */
-.ifc,.ln,.soc,.nw,.mvv article{position:relative;isolation:isolate}
-.ifc::after,.ln::after,.soc::after,.nw::after,.mvv article::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;transition:opacity .4s;
+.ifc,.ln,.soc,.nw{position:relative;isolation:isolate}
+.ifc::after,.ln::after,.soc::after,.nw::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;transition:opacity .4s;
  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,236,190,.16),transparent 45%)}
-.ifc:hover::after,.ln:hover::after,.soc:hover::after,.nw:hover::after,.mvv article:hover::after{opacity:1}
+.ifc:hover::after,.ln:hover::after,.soc:hover::after,.nw:hover::after{opacity:1}
 .tilt{transform-style:preserve-3d;will-change:transform}
 .stg.in>.tilt{transition:transform .25s ease-out,opacity .8s,filter .8s,box-shadow .35s}
 /* números de las tarjetas y de los iconos con pulso suave */
@@ -541,7 +555,6 @@ body.fg-reveal #menu li:nth-child(1){transition-delay:.3s}body.fg-reveal #menu l
 .ifc:hover .fn,.ln:hover .fn{animation:fnp 1.4s ease-out infinite}
 @keyframes fnp{to{box-shadow:0 0 0 10px rgba(200,179,138,0)}}
 .ifo>svg{transition:transform .8s cubic-bezier(.16,1,.3,1),stroke .4s}.ifc:hover .ifo>svg{transform:scale(1.12) rotate(-4deg);stroke:var(--sand)}
-.mi{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}.mvv article:hover .mi{transform:rotate(-8deg) scale(1.1)}
 .lg{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}.soc:hover .lg{transform:translateY(-4px) scale(1.04)}
 /* chips de investigación: aparecen uno por uno */
 .ln.chips li{opacity:0;transform:translateY(10px) scale(.9);transition:opacity .5s,transform .6s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s;transition-delay:calc(.5s + var(--c,0)*60ms)}
@@ -667,10 +680,13 @@ body.fg-reveal #menu li:nth-child(1){transition-delay:.3s}body.fg-reveal #menu l
 <li><div class="hs-pi"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 14c-3.6 0-5.5-1.8-5.5-5 3.6 0 5.5 1.8 5.5 5zM12 12c0-3 1.7-4.7 5-4.7 0 3-1.7 4.7-5 4.7z"/><path d="M4.9 17.5a9.5 9.5 0 0 1 0-12M19.1 17.5a9.5 9.5 0 0 0 0-12M8 21h8"/></svg></span><div><h3>Transferencia tecnológica</h3><p>Tecnología al agricultor.</p></div></div></li>
 <li><div class="hs-pi"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C3.5 10.5 9 4.5 20 4c.3 11-5.7 16.5-15 15z"/><path d="M3 21.5C6.5 16.5 10 13 14.5 10"/></svg></span><div><h3>Desarrollo sostenible</h3><p>Un campo más fuerte.</p></div></div></li>
 </ul></div>
-<div class="mvv rev">
-<article><span class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><h3>Misión</h3><p>Impulsar el desarrollo regional mediante la investigación aplicada, la formación de nuevos profesionales y la transferencia de tecnologías agrícolas sostenibles, promoviendo el uso eficiente de los recursos naturales, la diversificación productiva y la mejora de la rentabilidad y las condiciones de vida de los agricultores y sus familias.</p></article>
-<article><span class="mi"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Visión</h3><p>Consolidarse como un centro de referencia nacional e internacional en agricultura sostenible y de precisión, capaz de transformar el conocimiento científico y la innovación tecnológica en oportunidades de desarrollo para las comunidades rurales, contribuyendo a una agricultura más competitiva, inclusiva y resiliente al cambio climático.</p></article>
-<article class="hi"><span class="mi"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6.5-8 11-8 11z"/></svg></span><h3>Nuestro compromiso</h3><p>Generar conocimiento, fortalecer capacidades y acercar la innovación al campo para mejorar la calidad de vida de las familias agricultoras e impulsar el desarrollo regional.</p></article>
+<div class="mvv">
+<div class="mv-p">
+<article><div class="mv-h"><span class="mi"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><h3>Misión</h3></div><p><b>Impulsar el desarrollo regional</b> mediante la investigación aplicada, la formación de nuevos profesionales y la transferencia de tecnologías agrícolas sostenibles, promoviendo el uso eficiente de los recursos naturales, la diversificación productiva y la mejora de la rentabilidad y las condiciones de vida de los agricultores y sus familias.</p></article>
+<svg class="mv-s" viewBox="0 0 600 14" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 7C80 0 150 0 230 6s150 9 230 2 100-6 138-3"/></svg>
+<article><div class="mv-h"><span class="mi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Visión</h3></div><p><b>Consolidarse como un centro de referencia nacional e internacional</b> en agricultura sostenible y de precisión, capaz de transformar el conocimiento científico y la innovación tecnológica en oportunidades de desarrollo para las comunidades rurales, contribuyendo a una agricultura más competitiva, inclusiva y resiliente al cambio climático.</p></article>
+</div>
+<article class="mv-c"><img src="img/infra/campos-3.jpg" srcset="img/infra/campos-3-m.jpg 720w, img/infra/campos-3.jpg 1400w" sizes="(max-width:600px) 640px, 960px" width="1400" height="1050" alt="Campos de lechuga del CECASP al atardecer" loading="lazy"><h3>Nuestro compromiso</h3><p>Generar conocimiento, fortalecer capacidades y acercar la innovación al campo para mejorar la calidad de vida de las familias agricultoras e impulsar el desarrollo regional.</p></article>
 </div>
 </div></section>
 
@@ -1068,7 +1084,7 @@ requestAnimationFrame(function loop(now){const dt=Math.min(.05,(now-last)/1e3);l
    c.style.setProperty("--mx",(x*100)+"%");c.style.setProperty("--my",(y*100)+"%");
    if(tilt&&e.pointerType=="mouse")c.style.transform="perspective(900px) rotateX("+((.5-y)*6).toFixed(2)+"deg) rotateY("+((x-.5)*7).toFixed(2)+"deg) translateY(-6px)"});
   c.addEventListener("pointerleave",function(){c.style.transform=""})}
- $$(".ifc,.ln,.soc,.nw,.mvv article").forEach(bindCard);
+ $$(".ifc,.ln,.soc,.nw").forEach(bindCard);
  /* 4. contadores de los indicadores */
  function fmt(v){return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")}
  function count(b,delay){var m=/^(\+?)([\d.]+)$/.exec(b.textContent.trim());if(!m)return;var pre=m[1],to=+m[2].replace(/\./g,""),t0=null,D=1800;if(!pre&&to>1900&&to<2100)return;b.textContent=pre+"0";
@@ -1078,7 +1094,7 @@ requestAnimationFrame(function loop(now){const dt=Math.min(.05,(now-last)/1e3);l
     box.classList.add("go");bs.forEach(function(b,i){b.style.setProperty("--d",(i*.12)+"s");count(b,i*120)})})()},{threshold:.3});o.observe(box)}
  var st=document.querySelector(".stats");if(st)counters(st,"b");var nm=document.querySelector(".nums");if(nm)counters(nm,"b");
  /* 5. paralaje de fotos y sección activa del menú */
- var ph=$$(".hs-ph img"),links=$$("#menu a"),secs=links.map(function(a){return document.querySelector(a.getAttribute("href"))}),tk=false;
+ var ph=$$(".hs-ph img,.mv-c img"),links=$$("#menu a"),secs=links.map(function(a){return document.querySelector(a.getAttribute("href"))}),tk=false;
  function frame(){tk=false;
   ph.forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var c=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.setProperty("--py",(c*-28).toFixed(1)+"px")});
   var cur=0;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=i});links.forEach(function(a,i){a.classList.toggle("act",i==cur)})}
