@@ -119,7 +119,7 @@ rellenar.py           Recupera historial antiguo
 
 Las noticias se escriben en la hoja de Google **«Noticias web CECASP»**, en el Drive del CECASP. No hace falta tocar el código. La pestaña «Cómo usar» de la hoja explica los pasos.
 
-- `noticias.py` lee la hoja, guarda `data/noticias.json` y copia las fotos de Drive a `data/noticias/`. Lo ejecuta `.github/workflows/noticias.yml` varias veces por hora.
+- `noticias.py` lee la hoja, guarda `data/noticias.json` y copia las fotos de Drive a `data/noticias/`. Lo ejecuta `.github/workflows/noticias.yml` después de cada lectura de la estación.
 - `noticias.js` y `noticias.css` muestran las noticias en las dos páginas.
 - **Sin noticias publicadas**, las dos páginas muestran solo el recuadro de Facebook. **Con 1 o 2**, la portada las muestra junto al recuadro. **Con 3 o más**, muestra las tres más recientes.
 - **Si la hoja no se puede leer**, la web conserva las últimas noticias guardadas y la tarea de GitHub Actions queda marcada con error.

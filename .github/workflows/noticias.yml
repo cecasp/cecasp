@@ -1,7 +1,12 @@
 name: Actualizar noticias
 on:
+  # Se ejecuta después de cada lectura de la estación, que se lanza cada 5 minutos desde fuera de GitHub.
+  # El horario propio queda de respaldo: GitHub lo atrasa varias horas.
+  workflow_run:
+    workflows: ['Actualizar datos de la estación']
+    types: [completed]
   schedule:
-    - cron: '8,23,38,53 * * * *'
+    - cron: '8,38 * * * *'
   workflow_dispatch:
   push:
     paths: [noticias.py, .github/workflows/noticias.yml]
