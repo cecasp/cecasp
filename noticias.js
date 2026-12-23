@@ -1,18 +1,22 @@
 /* Muestra en la portada y en noticias.html las noticias de la hoja de Google.
    1. Pinta enseguida la copia guardada (data/noticias.json y data/noticias/, que prepara noticias.py).
-   2. Lee la hoja directamente: si algo cambió, lo muestra al momento, sin esperar a esa copia.
+   2. Pide a la hoja las noticias marcadas «Publicar»: si algo cambió, lo muestra al momento, sin esperar a esa copia.
    Si Google no responde o la hoja no se puede leer, se queda la copia guardada.
    Si no hay noticias, la página muestra solo el recuadro de Facebook. */
 (function(){
-var HOJA="https://docs.google.com/spreadsheets/d/1TVYNswCbOV0RSoSBT24I7Semt3H35u1jpZ1bEh0rQrg/export?format=csv&gid=0";
+var API="__API__";   /* programa de la hoja: apps-script/Codigo.gs */
 var MES=["ene","feb","mar","abr","may","jun","jul","ago","set","oct","nov","dic"];
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
 function enlace(t,h,fuera){var a=el("a","",t);a.href=h;if(fuera){a.target="_blank";a.rel="noopener noreferrer"}return a}
 function titulo(t,b){var h=el(t,"",b[0]);h.appendChild(el("b","",b[1]));return h}
+/* foto que todavía no está copiada en la web: la entrega el programa de la hoja */
+var PF={};
+function privada(id){return PF[id]||(PF[id]=pedir(API+"?foto="+id,20000,"json").then(function(j){if(!/^image\//.test(j.tipo))throw new Error(j.error);return"data:"+j.tipo+";base64,"+j.datos}))}
 function tarjeta(n,portada,clase){
  var c=el("article","nw"+(clase?" "+clase:"")+(n.foto?" foto":"")),tx=el("div","nw-tx"),f=n.fecha.split("-"),url="noticias.html#"+n.id;
  if(!portada)c.id=n.id;
- if(n.foto){var ph=el("div","nw-ph"),im=el("img");im.src=n.foto;im.alt="";im.loading="lazy";im.onerror=function(){ph.remove();c.classList.remove("foto")};ph.appendChild(im);c.appendChild(ph)}
+ if(n.foto){var ph=el("div","nw-ph"),im=el("img");im.alt="";im.loading="lazy";im.onerror=function(){ph.remove();c.classList.remove("foto")};ph.appendChild(im);
+  if(n.foto.indexOf("drive:"))im.src=n.foto;else privada(n.foto.slice(6)).then(function(u){im.src=u},im.onerror);c.appendChild(ph)}
  var tm=el("time","",+f[2]+" "+MES[f[1]-1]+" "+f[0]);tm.dateTime=n.fecha;tx.appendChild(tm);
  var h=el("h3","",portada?"":n.titulo);if(portada)h.appendChild(enlace(n.titulo,url));tx.appendChild(h);
  if(n.texto)tx.appendChild(el("p","nw-p corta",n.texto));
@@ -47,15 +51,6 @@ function pagina(N){
 function ir(){var c=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(c&&c.classList.contains("nw")){abrir(c,true);c.scrollIntoView()}}
 /* ===== Lectura de la hoja: las mismas reglas que noticias.py ===== */
 function simple(t){return t.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
-function csv(t){
- var F=[],f=[],c="",q=false,i,x;
- for(i=0;i<t.length;i++){x=t[i];
-  if(q){if(x!=='"')c+=x;else if(t[i+1]==='"'){c+='"';i++}else q=false}
-  else if(x==='"')q=true;
-  else if(x===","){f.push(c);c=""}
-  else if(x==="\n"){f.push(c);F.push(f);f=[];c=""}
-  else if(x!=="\r")c+=x}
- f.push(c);F.push(f);return F}
 function fecha(t){
  var m=/^(\d{1,2})([\/-])(\d{1,2})\2(\d{4})$/.exec(t),y,me,d;
  if(m){d=+m[1];me=+m[3];y=+m[4]}
@@ -63,8 +58,8 @@ function fecha(t){
  else if(m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t)){d=+m[3];me=+m[2];y=+m[1]}
  else return null;
  var k=new Date(Date.UTC(y,me-1,d));return k.getUTCMonth()===me-1&&k.getUTCDate()===d?k.toISOString().slice(0,10):null}
-function leer(t,fotos){
- var F=csv(t.replace(/^\uFEFF|\r/g,"")),cab=F[0].map(simple),C=["fecha","titulo","texto","foto","facebook","publicar"],usados={},N=[];
+function leer(F,fotos){
+ var cab=F[0].map(simple),C=["fecha","titulo","texto","foto","facebook","publicar"],usados={},N=[];
  if(C.some(function(c){return cab.indexOf(c)<0}))throw new Error("faltan columnas");
  F.slice(1).forEach(function(f){
   var d={};C.forEach(function(c){d[c]=(f[cab.indexOf(c)]||"").trim()});
@@ -73,9 +68,9 @@ function leer(t,fotos){
   var base=fe+"-"+simple(d.titulo).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,50).replace(/^-+|-+$/g,""),id=base,k=2,m;
   while(usados[id])id=base+"-"+k++;usados[id]=1;
   m=/(?:\/d\/|[?&]id=)([\w-]{20,})/.exec(d.foto);
-  N.push({id:id,fecha:fe,titulo:d.titulo,texto:d.texto.replace(/\n{2,}/g,"\n"),
-   /* la foto copiada en la web, si ya está; si no, la de Drive */
-   foto:m?fotos[m[1]]||"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1400":null,
+  N.push({id:id,fecha:fe,titulo:d.titulo,texto:d.texto.replace(/\r/g,"").replace(/\n{2,}/g,"\n"),
+   /* la foto copiada en la web, si ya está; si no, se pide al programa de la hoja */
+   foto:m?fotos[m[1]]||"drive:"+m[1]:null,
    facebook:/^https:\/\/([\w-]+\.)*(facebook\.com|fb\.watch|fb\.com)\//.test(d.facebook)?d.facebook:""})});
  return N.map(function(n,i){return[n,i]}).sort(function(a,b){return a[0].fecha<b[0].fecha?1:a[0].fecha>b[0].fecha?-1:a[1]-b[1]}).map(function(x){return x[0]})}
 /* ===== Arranque ===== */
@@ -96,10 +91,10 @@ function pedir(u,ms,como){
 function listo(){document.documentElement.classList.remove("nw-espera")}
 if(!sec){addEventListener("resize",medir);addEventListener("hashchange",ir)}
 setTimeout(listo,1500);
-var hoja=pedir(HOJA,8000,"text");hoja.catch(function(){});
+var hoja=pedir(API,12000,"json");hoja.catch(function(){});
 pedir("data/noticias.json?t="+Math.floor(Date.now()/3e5),8000,"json").then(function(j){return j.noticias},function(){return[]}).then(function(G){
  var fotos={};G.forEach(function(n){if(n.foto)fotos[n.foto.replace(/^.*\/|\.jpg$/g,"")]=n.foto});
  mostrar(G);if(G.length)listo();
- return hoja.then(function(t){mostrar(leer(t,fotos))})
+ return hoja.then(function(t){mostrar(leer(t.filas,fotos))})
 }).catch(function(e){console.warn("Noticias: se usa la copia guardada.",e)}).then(listo);
 })();
