@@ -878,11 +878,8 @@ function hoy(A,L){var td=A.filter(function(r){return r.ts.slice(0,10)==L.ts.slic
   card("#5ab4ff","h","Humedad","Aire",av("rh"),"%","Promedio de hoy",bar(n(L.dminrh),n(L.dmaxrh),0,100)+mm(fmt("dminrh",L.dminrh),fmt("dmaxrh",L.dmaxrh)," %"),v("rh")),
   card("#46d6a8","w","Viento","",av("was"),"km/h","Velocidad promedio",rw("Ráfaga máxima del día",fv("dwgust",L.dwgust,"km/h"))+rw("Dirección más frecuente",mode||"–","calculado"),v("was")),
   card("#ffc83d","s","Sol y lluvia","",sun.length?Math.max.apply(0,sun):"–","W/m²","Radiación máxima",rw("Lluvia del día",fmt("drf",L.drf))+rw("Horas con sol (aprox.)",hrs.toFixed(1)+" h","calculado"),sun)].join("")}
+// máximas, mínimas, ráfaga y lluvia de hoy: tal cual las manda la estación en su última lectura, sin cálculos de la página
 function latest(){datos().then(function(A){var L=A[A.length-1],m=Math.round((Date.now()-5*36e5-Date.parse(L.ts+":00Z"))/6e4);
- // si la estación se reinicia, sus máximas y mínimas del día vuelven a empezar; se completan con las lecturas de hoy que ya llegaron
- L=Object.assign({},L);(function(){var d=L.ts.slice(0,10),td=A.filter(function(r){return r.ts.slice(0,10)==d}),ext=function(k,f){return td.map(function(r){return r[k]}).filter(function(x){return typeof x=="number"})};
-  [["dmintemp","temp",Math.min],["dmaxtemp","temp",Math.max],["dminrh","rh",Math.min],["dmaxrh","rh",Math.max],["dwgust","wgust",Math.max]].forEach(function(q){
-   var v=ext(q[1]).concat(ext(q[0]));if(v.length)L[q[0]]=q[2].apply(0,v)})})();
  portada(L,A);
  mgData(L,A);$("lr").textContent="Datos de la estación del "+dm(L.ts).replace(" "," a las ")+".";hoy(A,L);
  $("estado").className=m>45?"live late":"live";
@@ -891,7 +888,8 @@ function latest(){datos().then(function(A){var L=A[A.length-1],m=Math.round((Dat
 var AV=null;
 function span(){var v=+per.value;if(!v||v>30)v=30;var b=AV?AV[1]:iso(new Date(Date.now()-5*36e5));return [iso(new Date(Date.parse(b)-(v-1)*864e5)),b]}
 function fillPer(A){AV=[A[0].ts.slice(0,10),A[A.length-1].ts.slice(0,10)]}
-function load(){datos().then(function(A){fillPer(A);var s=span();D=rellenar(A).filter(function(r){var d=r.ts.slice(0,10);return d>=s[0]&&d<=s[1]});if($("parametros").classList.contains("on"))draw();table()}).catch(function(){})}
+var HIST=[];  // todas las lecturas recibidas, sin las estimadas
+function load(){datos().then(function(A){fillPer(A);HIST=A;var s=span();D=rellenar(A).filter(function(r){var d=r.ts.slice(0,10);return d>=s[0]&&d<=s[1]});if($("parametros").classList.contains("on"))draw();table()}).catch(function(){})}
 function table(){var R=D.slice(-60).reverse(),HT={temp:"255,154,74",dmintemp:"90,180,255",dmaxtemp:"255,154,74",rh:"90,180,255",dp:"90,180,255",sun:"255,200,61",was:"70,214,168",wgust:"70,214,168",soilt:"217,160,102",vbatt:"143,216,168"},ex={},seen={};
  TK.forEach(function(x){var a=R.filter(function(r){return !r._e}).map(function(r){return r[x[1]]}).filter(function(v){return typeof v=="number"});if(a.length)ex[x[1]]=[Math.min.apply(0,a),Math.max.apply(0,a)]});
  $("th").innerHTML="<tr><th>Fecha y hora</th>"+TK.map(function(x){return "<th>"+x[0]+(x[2]?"<small>"+x[2]+"</small>":"")+"</th>"}).join("")+"</tr>";
@@ -920,9 +918,15 @@ function gLine(){var p=P[sel.value],c=ax(),F=estF(),v=D.filter(function(r){retur
  $("hint").textContent=(H[p[1]]||"")+(F.indexOf(true)>=0&&EV.indexOf(p[1])>=0?EHINT:"");
  if(v.length)chips([["Máxima",n(Math.max.apply(0,v))],["Mínima",n(Math.min.apply(0,v))],["Promedio",n(avg(v))]]);
  make({type:"line",data:{labels:series().lab,datasets:[{label:p[0]+u,data:line(p[1]),borderColor:p[2],backgroundColor:grad(p[2]),fill:true,tension:.35,spanGaps:false,segment:SEG(F),pointRadius:F.map(function(e){return e||D.length>120?0:2.5}),pointBackgroundColor:p[2]}]},options:opts(c,{plugins:{legend:{display:false}}})})}
+/* Mínima o máxima que mandó la estación para el día d: la de su última lectura más las que cambiaron durante el día (por si se reinició
+   a mitad del día). Un valor que no cambió puede venir de ayer: a veces la estación no se reinicia a medianoche sino horas después.
+   Las lecturas de temperatura del día también cuentan, por si faltó recibir alguna. */
+function extDia(d,k){var v=[],u=null;HIST.forEach(function(r,i){if(r.ts.slice(0,10)!=d||n(r[k])==null)return;u=r[k];var p=HIST[i-1];
+  if(p&&n(p[k])!=null&&p[k]!=u&&(p.ts.slice(0,10)==d||ms(r.ts)-ms(p.ts)<=45*6e4))v.push(u)});
+ return u==null?v:v.concat(u)}
 function gDaily(){var m={},c=ax();D.forEach(function(r){(m[r.ts.slice(0,10)]=m[r.ts.slice(0,10)]||[]).push(r)});var k=Object.keys(m).sort(),mn=[],mx=[],av=[];
- k.forEach(function(d){var a=m[d],t=a.filter(function(r){return !r._e}).map(function(r){return r.temp}).filter(function(x){return x!=null}),lo=a.map(function(r){return r.dmintemp}).filter(function(x){return x!=null}),hi=a.map(function(r){return r.dmaxtemp}).filter(function(x){return x!=null});
-  mn.push(Math.min.apply(0,lo.length?lo:t));mx.push(Math.max.apply(0,hi.length?hi:t));av.push(r1(avg(t)))});
+ k.forEach(function(d){var a=m[d],t=a.filter(function(r){return !r._e}).map(function(r){return r.temp}).filter(function(x){return x!=null}),lo=extDia(d,"dmintemp"),hi=extDia(d,"dmaxtemp");
+  mn.push(Math.min.apply(0,lo.concat(t)));mx.push(Math.max.apply(0,hi.concat(t)));av.push(r1(avg(t)))});
  $("hint").textContent="Cada barra va de la temperatura mínima a la máxima del día; la línea es el promedio.";
  chips([["Máxima",r1(Math.max.apply(0,mx))+" °C"],["Mínima",r1(Math.min.apply(0,mn))+" °C"],["Promedio",r1(avg(av))+" °C"]]);
  make({data:{labels:k.map(function(d){return d.slice(8,10)+"/"+d.slice(5,7)}),datasets:[{type:"bar",label:"Mín–máx (°C)",data:k.map(function(d,i){return [mn[i],mx[i]]}),backgroundColor:"#ffc83d88",borderColor:"#ffb347",borderWidth:1,borderRadius:6},{type:"line",label:"Promedio (°C)",data:av,borderColor:"#46d6a8",backgroundColor:"#46d6a8",tension:.3,pointRadius:4}]},options:opts(c)})}
