@@ -198,6 +198,8 @@ footer{background:var(--f9);color:var(--dm)}.copy{border-color:var(--dl)}.fc h3{
 .sx-flash{position:absolute;inset:0;z-index:-3;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 30% 10%,rgba(235,242,255,.9),rgba(200,215,240,.35) 45%,transparent 75%);mix-blend-mode:screen}
 .sx.lv4 .sx-flash{animation:flash 9s linear infinite}
 @keyframes flash{0%,61%,64%,66%,100%{opacity:0}62%{opacity:.85}65%{opacity:.5}}
+.sx-mr{display:flex;margin:7px 0 8px}.sx-mr[hidden]{display:none}.sx-mr span+span{margin-left:14px;padding-left:14px;border-left:1px solid rgba(255,255,255,.25)}
+.sx-mr strong{display:block;font:700 18px/1.2 Jost,sans-serif;color:#fff;white-space:nowrap}.sx-mr i{display:block;font:500 12.5px/1.3 Inter,sans-serif;color:#dce6e0}
 .sx-lv{display:flex;align-items:center;gap:4px;margin-top:8px;font:600 11px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#dce6e0}
 .sx-lv[hidden]{display:none}.sx-lv span{margin-right:6px}
 .sx-lv i{width:16px;height:6px;border-radius:3px;background:rgba(255,255,255,.22)}
@@ -314,7 +316,7 @@ footer{background:var(--f9);color:var(--dm)}.copy{border-color:var(--dl)}.fc h3{
 @media(max-width:860px){.sx-in{grid-template-columns:1fr;gap:30px;padding:56px 20px 110px}.sx-now{justify-self:start;text-align:left}.sx-mm,.sx-pills{justify-content:flex-start}
  .sx-shade{background:linear-gradient(180deg,rgba(4,10,7,.62) 0%,rgba(4,10,7,.45) 40%,rgba(4,10,7,.55) 70%,rgba(4,10,7,.75) 100%);box-shadow:inset 0 0 120px 20px rgba(0,0,0,.45)}.sx-photo{background-position:42% 40%}.sx-orb{--x:80%!important}}
 @media(max-width:700px){.vc,.vc.w4,.vc.w6{grid-column:1/-1}.ttwo{grid-template-columns:1fr;gap:20px}.eqp{grid-template-columns:auto 1fr}.eqs{border:0;padding:0}.vc{min-height:0}}
-@media(max-width:460px){.sx-t{font-size:104px}.sx-cond b{font-size:20px}.sx-pill{padding:8px 12px}.vv{font-size:64px}.vv.m{font-size:48px}.vc{padding:22px;border-radius:24px}.batt{width:124px}.sx-down{display:none}.vc.w6 .vh em{display:none}}
+@media(max-width:460px){.sx-cond{gap:10px;padding-right:14px}.sx-cond svg{width:46px;height:46px}.sx-mr span+span{margin-left:8px;padding-left:8px}.sx-mr strong{font-size:clamp(13px,4.1vw,18px)}.sx-mr i{font-size:clamp(11px,3vw,12.5px)}.sx-lv{flex-wrap:wrap;row-gap:7px}.sx-lv span{flex-basis:100%}.sx-t{font-size:104px}.sx-cond b{font-size:20px}.sx-pill{padding:8px 12px}.vv{font-size:64px}.vv.m{font-size:48px}.vc{padding:22px;border-radius:24px}.batt{width:124px}.sx-down{display:none}.vc.w6 .vh em{display:none}}
 @media(prefers-reduced-motion:reduce){.sx-flash{display:none}.sx-photo,.sx-haze i,.sx-rain b,.sx-orb,.sx-stars,.ray,.drp line,.flt,.vc,.wave,.wave svg,.anemo .rt,.sunb .rt,.rainb,.sprout,.vbar i,.batt i,.dirc .ar,.sx-down i::after{animation:none!important}}
 
 
@@ -563,7 +565,7 @@ nav#menu .mn-items a>i{width:44px;font:inherit;letter-spacing:0;color:#c8d3cc}na
   <p class="hx-btns"><a class="btn sun" href="#resumen">Ver resumen del día</a><a class="btn ghost" href="#parametros">Ver gráficas</a></p></div>
   <div class="sx-now" aria-live="polite"><div class="sx-lbl">Ahora en el CECASP · <span id="hAhora">–</span></div>
    <div class="sx-t" id="bigT">–</div><div class="sx-mm" id="mmT"></div>
-   <div class="sx-cond"><span id="condI"></span><div><b id="cond">Cargando…</b><small id="condX"></small><div class="sx-lv" id="lvM" hidden><span>Intensidad</span><i></i><i></i><i></i><i></i><em id="lvT"></em></div></div></div>
+   <div class="sx-cond"><span id="condI"></span><div><b id="cond">Cargando…</b><div class="sx-mr" id="condR" hidden></div><small id="condX"></small><div class="sx-lv" id="lvM" hidden><span id="lvP">Intensidad en la última hora</span><i></i><i></i><i></i><i></i><em id="lvT"></em></div></div></div>
    <div class="sx-pills" id="pills"></div></div>
  </div>
  <a class="sx-down" href="#lect" aria-label="Bajar a la última lectura"><span>Última lectura</span><i></i></a>
@@ -710,24 +712,37 @@ var ICW={sol:'<svg viewBox="0 0 64 64"><g class="ray" stroke="#ffd447" stroke-wi
  lluvia:'<svg viewBox="0 0 64 64">'+NUBE.replace('M18 54','M18 44').replace('0 0 0-22','0 0 0-22')+'<g class="drp" stroke="#9fd3ff" stroke-width="3.5" stroke-linecap="round"><line x1="24" y1="50" x2="21" y2="58"/><line x1="34" y1="50" x2="31" y2="58"/><line x1="44" y1="50" x2="41" y2="58"/></g></svg>',
  luna:'<svg viewBox="0 0 64 64"><path d="M40 10a22 22 0 1 0 14 36A18 18 0 0 1 40 10z" fill="#f6f1dc"/><circle cx="52" cy="14" r="1.6" fill="#fff"/><circle cx="12" cy="20" r="1.2" fill="#fff"/></svg>'};
 function horaNum(ts){return +ts.slice(11,13)+ts.slice(14,16)/60}
-/* Intensidad de lluvia: rf = mm caídos en el intervalo de 30 min, así que mm/h = rf × 2.
-   Umbrales (mm/h) según la escala habitual de los servicios meteorológicos:
+/* Lluvia: solo se muestran mm medidos, sin multiplicar ni proyectar. rf = mm caídos en el intervalo de la lectura (si, normalmente 30 min).
+   El nivel sale de los mm caídos en la última hora (suma de los rf de esos 60 min), según la escala habitual de los servicios meteorológicos:
    leve ≤ 2 · moderada ≤ 15 · fuerte ≤ 30 · muy fuerte > 30.
    Para probarla sin esperar a que llueva: estacion.html#lluvia-leve, #lluvia-moderada, #lluvia-fuerte o #lluvia-muy-fuerte */
-var NIVEL=["","Lluvia leve","Lluvia moderada","Lluvia fuerte","Lluvia muy fuerte"],SIMR={"leve":0.4,"moderada":3,"fuerte":10,"muy-fuerte":20};
-function nivelLluvia(mmh){return mmh<=0?0:mmh<=2?1:mmh<=15?2:mmh<=30?3:4}
-function simular(L){var m=/^#lluvia-(leve|moderada|fuerte|muy-fuerte)$/.exec(location.hash);if(!m)return L;var o={};for(var k in L)o[k]=L[k];o.rf=SIMR[m[1]];o.leaf=0;o.rh=Math.max(90,n(L.rh)||0);return o}
-function cielo(L){L=simular(L);var h=horaNum(L.ts),f=h<5.5||h>=19?"noche":h<7.5?"alba":h<17?"dia":"tarde",sun=n(L.sun),rf=n(L.rf),
+var NIVEL=["","Lluvia leve","Lluvia moderada","Lluvia fuerte","Lluvia muy fuerte"],SIMR={"leve":0.4,"moderada":3,"fuerte":10,"muy-fuerte":20};  // mm en 30 min; la simulación supone lo mismo en la media hora anterior
+function nivelLluvia(mm){return mm<=0?0:mm<=2?1:mm<=15?2:mm<=30?3:4}
+function interv(r){var s=n(r.si);return s>0?s:30}
+/* Suma los rf de los 60 min que terminan en la última lectura. Una lectura cuenta si la mitad de su intervalo cae dentro (las horas
+   bailan un minuto y así no entra una tercera media hora). min = minutos con datos: si faltan lecturas, no se puede hablar de «última hora». */
+function ultimaHora(A,L){var fin=ms(L.ts),mm=0,min=0;
+ A.forEach(function(r){var t=ms(r.ts),s=interv(r);if(t<=fin&&t-s*3e4>fin-36e5&&n(r.rf)!=null){mm+=r.rf;min+=s}});
+ return {mm:Math.round(mm*10)/10,completa:min>=55}}
+function mmTx(v){return v.toFixed(1).replace(".0","").replace(".",",")+" mm"}
+/* Lluvia del día (drf). La estación la reinicia a medianoche, pero a veces la primera lectura del día aún trae el total de ayer: se nota
+   porque es igual a la última de ayer más lo caído en el intervalo. Durante la primera hora se dice «desde medianoche», porque la última hora
+   también incluye lluvia de ayer y puede ser mayor. */
+function lluviaDia(L,A){var d=n(L.drf);if(d==null)return null;
+ var ay=A.filter(function(r){return r.ts.slice(0,10)<L.ts.slice(0,10)}).pop(),da=ay?n(ay.drf):null,prim=horaNum(L.ts)<1;
+ return [mmTx(d),prim&&da>0&&Math.abs(da+(n(L.rf)||0)-d)<.05?"ayer":prim?"desde medianoche":"hoy"]}
+function simular(L){var m=/^#lluvia-(leve|moderada|fuerte|muy-fuerte)$/.exec(location.hash);if(!m)return L;var o={};for(var k in L)o[k]=L[k];o.rf=SIMR[m[1]];o.si=30;o.drf=Math.max(n(L.drf)||0,o.rf*2);o.leaf=0;o.rh=Math.max(90,n(L.rh)||0);return o}
+function cielo(L,A){var S=simular(L),hora=S===L?ultimaHora(A,L):{mm:S.rf*2,completa:true};L=S;var h=horaNum(L.ts),f=h<5.5||h>=19?"noche":h<7.5?"alba":h<17?"dia":"tarde",sun=n(L.sun),rf=n(L.rf),
  cs=Math.max(0,1050*Math.sin(Math.PI*(h-6)/12.5)),ra=cs>120&&sun!=null?sun/cs:null,
  lf_=n(L.leaf),rh_=n(L.rh),llueve=rf!=null&&rf>0&&(lf_==null||lf_<=10)&&(rh_==null||rh_>=85),icon=llueve?"lluvia":f=="noche"?"luna":ra==null?"parcial":ra>.68?"sol":ra>.38?"parcial":"nube",
- mmh=llueve?rf*2:0,lvl=nivelLluvia(mmh),
+ lvl=llueve?nivelLluvia(hora.mm):0,
  txt=llueve?NIVEL[lvl]:f=="noche"?"Noche en el campo":ra==null?(f=="alba"?"Amanece":"Atardece"):ra>.68?"Soleado":ra>.38?"Parcialmente nublado":"Nublado",
- nub=llueve?.95:f=="noche"?.35:ra==null?.45:ra>.68?.12:ra>.38?.55:.95,ex=[],t=n(L.temp),rh=n(L.rh),w=n(L.was);
- if(llueve)ex.push("≈ "+(mmh<10?mmh.toFixed(1).replace(".",","):Math.round(mmh))+" mm/h");
+ nub=llueve?.95:f=="noche"?.35:ra==null?.45:ra>.68?.12:ra>.38?.55:.95,ex=[],lluv=[],t=n(L.temp),rh=n(L.rh),w=n(L.was);
+ if(llueve)lluv=[[mmTx(rf),"en "+interv(L)+" min"],hora.completa?[mmTx(hora.mm),"última hora"]:null,lluviaDia(L,A)].filter(Boolean);
  if(t!=null){if(t>=32)ex.push("calor intenso");else if(t>=28)ex.push("caluroso");else if(t<=18)ex.push("fresco");else ex.push("templado")}
  if(rh!=null){if(rh>=90)ex.push("aire muy húmedo");else if(rh<=40)ex.push("aire seco")}
  if(w!=null&&w>=20)ex.push("ventoso");else if(w!=null&&w<3)ex.push("sin viento");
- return {f:f,h:h,nub:nub,llueve:llueve,lvl:lvl,mmh:mmh,gris:f=="dia"&&ra!=null&&ra<=.38,icon:icon,txt:txt,ex:ex.join(" · ")}}
+ return {f:f,h:h,nub:nub,llueve:llueve,lvl:lvl,per:hora.completa?"la última hora":"los últimos "+interv(L)+" min",gris:f=="dia"&&ra!=null&&ra<=.38,icon:icon,txt:txt,lluv:lluv,ex:ex.join(" · ")}}
 function pill(ic,l,v){return '<div class="sx-pill"><svg viewBox="0 0 24 24">'+IC[ic]+'</svg><span>'+l+'</span><b>'+v+'</b></div>'}
 function lluvia(lv){var r=$("rain");lv=lv||0;if(String(lv)===r.dataset.lv)return;r.dataset.lv=lv;if(!lv){r.innerHTML="";return}
  /* por nivel: cantidad de gotas, largo, rapidez (s), inclinación (°) y grosor (px) */
@@ -735,8 +750,8 @@ function lluvia(lv){var r=$("rain");lv=lv||0;if(String(lv)===r.dataset.lv)return
  for(var i=0;i<N;i++){var near=Math.random()<.25,l=near?LEN*1.6+Math.random()*LEN:LEN*.7+Math.random()*LEN*.5;
   h+='<b style="left:'+(Math.random()*125-5).toFixed(1)+'%;--l:'+l.toFixed(0)+'px;--w:'+(near?WD*1.3:WD).toFixed(1)+'px;--r:'+ROT+'deg;--dx:-'+(ROT*1.4).toFixed(0)+'vh;--t:'+((near?.5:.8)*SP+Math.random()*.25*SP).toFixed(2)+'s;--dl:-'+(Math.random()*2).toFixed(2)+'s;opacity:'+(near?.9:.5)+'"></b>'}
  r.innerHTML=h}
-var LASTL=null;addEventListener("hashchange",function(){if(LASTL&&/^#lluvia-|^#inicio$|^$/.test(location.hash))portada(LASTL)});
-function portada(L){LASTL=L;var c=cielo(L),sx=$("sx"),o=$("orb"),p;
+var LASTL=null,LASTA=[];addEventListener("hashchange",function(){if(LASTL&&/^#lluvia-|^#inicio$|^$/.test(location.hash))portada(LASTL,LASTA)});
+function portada(L,A){LASTL=L;LASTA=A;var c=cielo(L,A),sx=$("sx"),o=$("orb"),p;
  sx.className="sx "+c.f+(c.gris?" gris":"")+(c.llueve?" llueve lv"+c.lvl:"");sx.style.setProperty("--haze",c.llueve?.75:c.gris?.6:c.f=="noche"?.3:c.f=="dia"?Math.max(.08,c.nub*.6):.35);lluvia(c.llueve?c.lvl:0);
  if(c.f=="noche"){var hh=c.h<12?c.h+24:c.h;p=cl((hh-19)/10.5)}else p=cl((c.h-5.5)/13.5);
  var X=c.f=="noche"?30+p*26:50+p*42,Y=c.f=="noche"?24-Math.sin(Math.PI*p)*9:50-Math.sin(Math.PI*p)*36;
@@ -748,7 +763,8 @@ function portada(L){LASTL=L;var c=cielo(L),sx=$("sx"),o=$("orb"),p;
  $("hAhora").textContent=dm(L.ts);
  $("mmT").innerHTML='<span class="lo">↓ Mín <b>'+fmt("dmintemp",L.dmintemp)+'°</b></span><span class="hi">↑ Máx <b>'+fmt("dmaxtemp",L.dmaxtemp)+'°</b></span>';
  $("condI").innerHTML=ICW[c.icon];$("cond").textContent=c.txt;$("condX").textContent=c.ex;
- var lm=$("lvM");lm.hidden=!c.llueve;lm.className="sx-lv l"+(c.llueve?c.lvl:0);$("lvT").textContent=c.llueve?NIVEL[c.lvl].replace("Lluvia ",""):"";
+ $("condR").hidden=!c.lluv.length;$("condR").innerHTML=c.lluv.map(function(x){return "<span><strong>"+x[0]+"</strong> <i>"+x[1]+"</i></span>"}).join("");
+ var lm=$("lvM");lm.hidden=!c.llueve;lm.className="sx-lv l"+(c.llueve?c.lvl:0);$("lvP").textContent="Intensidad en "+c.per;$("lvT").textContent=c.llueve?NIVEL[c.lvl].replace("Lluvia ",""):"";
  $("pills").innerHTML=pill("h","Humedad",fmt("rh",L.rh)+" %")+pill("w","Viento",fmt("was",L.was)+" km/h "+rumbo(n(L.wdir)))+pill("s","Sol",fmt("sun",L.sun)+" W/m²")}
 // ---- Última lectura: galería con transición de ruido ----
 // Adaptación sin React de morph-gallery.tsx: un solo pase de shader WebGL mezcla dos fotos
@@ -878,7 +894,7 @@ function latest(){datos().then(function(A){var L=A[A.length-1],m=Math.round((Dat
  L=Object.assign({},L);(function(){var d=L.ts.slice(0,10),td=A.filter(function(r){return r.ts.slice(0,10)==d}),ext=function(k,f){return td.map(function(r){return r[k]}).filter(function(x){return typeof x=="number"})};
   [["dmintemp","temp",Math.min],["dmaxtemp","temp",Math.max],["dminrh","rh",Math.min],["dmaxrh","rh",Math.max],["dwgust","wgust",Math.max]].forEach(function(q){
    var v=ext(q[1]).concat(ext(q[0]));if(v.length)L[q[0]]=q[2].apply(0,v)})})();
- portada(L);
+ portada(L,A);
  mgData(L,A);$("lr").textContent="Datos de la estación del "+dm(L.ts).replace(" "," a las ")+".";hoy(A,L);
  $("estado").className=m>45?"live late":"live";
  $("estado").textContent=(m>45?"Sin lecturas nuevas · ":"En vivo · ")+"última lectura "+dm(L.ts)+" (hace "+(m<120?m+" min":Math.round(m/60)+" h")+")";
