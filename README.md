@@ -112,3 +112,16 @@ eto.py                Calcula ETo y ETc
 rellenar.py           Recupera historial antiguo
 .github/workflows/    Tareas automáticas (actualizar.yml, rellenar.yml)
 ```
+
+---
+
+## Noticias (`noticias.html` y sección «Actualidad y noticias» de la portada)
+
+Las noticias se escriben en la hoja de Google **«Noticias web CECASP»**, en el Drive del CECASP. No hace falta tocar el código. La pestaña «Cómo usar» de la hoja explica los pasos.
+
+- `noticias.py` lee la hoja, guarda `data/noticias.json` y copia las fotos de Drive a `data/noticias/`. Lo ejecuta `.github/workflows/noticias.yml` varias veces por hora.
+- `noticias.js` y `noticias.css` muestran las noticias en las dos páginas.
+- **Sin noticias publicadas**, las dos páginas muestran solo el recuadro de Facebook. **Con 1 o 2**, la portada las muestra junto al recuadro. **Con 3 o más**, muestra las tres más recientes.
+- **Si la hoja no se puede leer**, la web conserva las últimas noticias guardadas y la tarea de GitHub Actions queda marcada con error.
+- La hoja y la carpeta de fotos deben estar compartidas como «Cualquier usuario que tenga el vínculo: Lector».
+- Los nombres de las columnas (Fecha, Título, Texto, Foto, Facebook, Publicar) no deben cambiar.

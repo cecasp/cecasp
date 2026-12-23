@@ -638,7 +638,8 @@ body.fg-reveal #menu li:nth-child(1){transition-delay:.3s}body.fg-reveal #menu l
 @media (max-width:640px){.lbx-n span{display:none}}
 @media (max-height:520px){.lbx-h{padding:6px 18px}.lbx-f{gap:0;padding-bottom:6px}.lbx-f p{min-height:0;font-size:1rem}}
 @media (prefers-reduced-motion:reduce){.lbx,.gal *,.lbx *{transition:none!important}}
-</style></head><body>
+</style><link rel="stylesheet" href="noticias.css">
+</head><body>
 
 <nav id="nav"><div class="wrap nbar">
 <a class="brand" href="#inicio"><img src="img/logo.jpg" alt="Logo CECASP"><span>CECASP</span></a>
@@ -1246,4 +1247,5 @@ requestAnimationFrame(function loop(now){const dt=Math.min(.05,(now-last)/1e3);l
   else if(e.key=="Tab"){var f=[].filter.call(L.querySelectorAll("button"),function(b){return b.offsetParent}),a=f.indexOf(document.activeElement);if(e.shiftKey&&a<=0){f[f.length-1].focus();e.preventDefault()}else if(!e.shiftKey&&a==f.length-1){f[0].focus();e.preventDefault()}}});
 })();
 </script>
+<script src="noticias.js"></script>
 </body></html>
