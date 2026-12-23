@@ -302,6 +302,11 @@ form textarea{resize:vertical}
 @media(max-width:600px){.hs-leaf{opacity:.11}.hs-ph{aspect-ratio:1/1}.hs-ph figure{border-radius:20px}.hs-ph .p1{inset:0 0 33% 0;border-radius:88px 24px 24px 24px}.hs-ph .p2{width:44%;height:40%}.hs-ph .p3{right:0;width:48%;height:36%}.hs-ph .p2,.hs-ph .p3{outline-width:5px}
  .hs-eb{letter-spacing:.1em}.hs-pl{grid-template-columns:1fr;margin-top:44px;padding:10px;border-radius:32px}.hs-pi{padding:16px 14px}.hs-pl li+li::before,.hs-pl li:nth-child(3)::before{display:block;left:84px;right:16px;top:0;bottom:auto;width:auto;height:1px}}
 @media(prefers-reduced-motion:reduce){.hs *{transition:none!important}}
+/* borde de la franja que se ilumina cerca del cursor ("Glowing Effect", 21st.dev) */
+.hs-pl::after{content:"";position:absolute;inset:-1px;z-index:2;padding:2px;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s;
+ background:radial-gradient(240px circle at var(--gx) var(--gy),#23833a,#e3b23c 45%,transparent);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.hs-pl.on::after{opacity:1}
 /* misión, visión y compromiso: foto con la frase + un solo panel */
 .mvv{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;margin-top:72px}
 .mv-p{grid-area:1/2;padding:16px 48px;background:#fff;border-radius:40px;box-shadow:0 30px 60px -36px rgba(15,48,29,.4),0 0 0 1px rgba(35,131,58,.09)}
@@ -1098,6 +1103,12 @@ requestAnimationFrame(function loop(now){const dt=Math.min(.05,(now-last)/1e3);l
  function frame(){tk=false;
   ph.forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var c=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.setProperty("--py",(c*-28).toFixed(1)+"px")});
   var cur=0;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=i});links.forEach(function(a,i){a.classList.toggle("act",i==cur)})}
+ /* 6. borde luminoso de la franja de pilares: se enciende a menos de 60 px del cursor */
+ var franja=document.querySelector(".hs-pl"),cec=document.getElementById("cecasp");
+ cec.addEventListener("pointermove",function(e){if(e.pointerType!="mouse")return;
+  var r=franja.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  franja.style.setProperty("--gx",x+"px");franja.style.setProperty("--gy",y+"px");franja.classList.toggle("on",x>-60&&y>-60&&x<r.width+60&&y<r.height+60)});
+ cec.addEventListener("pointerleave",function(){franja.classList.remove("on")});
  addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(frame)}},{passive:true});addEventListener("resize",frame);frame();
 })();
 </script>
